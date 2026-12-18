@@ -1,49 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courses | GS Institute of Education</title>
+    <title>මොඩියුල සහ PDF Flipbook - GS Institute</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .term-tabs { display: flex; gap: 8px; margin: 12px 0; }
+        .term-btn { padding: 6px 12px; border: 1px solid #5b21b6; background: #fff; color: #5b21b6; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .term-btn.active { background: #5b21b6; color: #fff; }
+        .mod-link { display: block; width: 100%; text-align: left; padding: 10px; margin-top: 8px; background: #f1f5f9; border: none; border-left: 4px solid #db2777; color: #1e293b; border-radius: 4px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .mod-link:hover { background: #fce7f3; }
+
+        /* Flipbook Modal */
+        .flip-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94); z-index: 5000; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
+        .flip-modal.open { display: flex; }
+        .modal-top { width: 100%; max-width: 950px; display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 10px; }
+        .close-btn { background: #dc2626; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; cursor: pointer; font-weight: 700; }
+        .pdf-page-box { background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 15px rgba(0,0,0,0.08); overflow: hidden; }
+        .pdf-page-box canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .flip-controls { margin-top: 15px; display: flex; gap: 15px; align-items: center; color: #fff; }
+        .ctrl-btn { background: #eab308; color: #0f172a; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        #loadingText { color: #f472b6; font-weight: 700; font-size: 1.1rem; margin: 20px; }
+    </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
+
     <header>
-        <div class="logo">GS Institute</div>
+        <a href="index.html" class="brand"><div class="brand-icon">GS</div><div class="brand-text">GS Institute</div></a>
         <nav>
             <a href="index.html">Home</a>
-            <a href="courses.html" class="active">Courses</a>
-            <a href="about.html">About Us</a>
+            <a href="about.html">About</a>
+            <a href="courses.html" class="active">Study Materials</a>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
 
+    <section class="hero" style="padding: 50px 20px;">
+        <h1>6 ශ්‍රේණිය - ඉගෙනුම් මොඩියුල (PDF Flipbook)</h1>
+        <p>මොඩියුලය මත ක්ලික් කර සැබෑ පොතක පිටු පෙරළෙන හඬ සමඟ PDF කියවන්න</p>
+    </section>
+
     <section class="container">
-        <h2 class="section-title">Our Academic Programs</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Information Technology</h3>
-                <p>Software Engineering, Web Development, and Data Science fundamentals.</p>
-                <br>
-                <a href="contact.html" class="btn">Enroll Now</a>
+        <div class="grid-4">
+            <div class="info-card">
+                <h3>සිංහල</h3>
+                <div class="term-tabs"><button class="term-btn active">1 වාරය</button><button class="term-btn">2 වාරය</button><button class="term-btn">3 වාරය</button></div>
+                <!-- පහත 'sinhala-m1.pdf' වෙනුවට ඔබ Upload කරන PDF ගොනුවේ නම දමන්න -->
+                <button class="mod-link" onclick="openPdfFlipbook('සිංහල භාෂාව - මොඩියුල 1', 'sinhala-m1.pdf')">📖 මොඩියුල අංක 1 (Flipbook)</button>
+                <button class="mod-link" onclick="openPdfFlipbook('සිංහල - වැඩිදුර අධ්‍යයනය', 'sinhala-extra.pdf')">📘 වැඩිදුර අධ්‍යයනය</button>
             </div>
-            <div class="card">
-                <h3>Business Management</h3>
-                <p>Leadership, Entrepreneurship, Marketing, and Financial Accounting.</p>
-                <br>
-                <a href="contact.html" class="btn">Enroll Now</a>
+
+            <div class="info-card">
+                <h3>ගණිතය</h3>
+                <div class="term-tabs"><button class="term-btn active">1 වාරය</button><button class="term-btn">2 වාරය</button><button class="term-btn">3 වාරය</button></div>
+                <button class="mod-link" onclick="openPdfFlipbook('ගණිතය - මොඩියුල 1', 'maths-m1.pdf')">📖 ගණිතය මොඩියුල 1 (Flipbook)</button>
             </div>
-            <div class="card">
-                <h3>English & Communication</h3>
-                <p>Spoken English, Business Communication, and IELTS preparation.</p>
-                <br>
-                <a href="contact.html" class="btn">Enroll Now</a>
+
+            <div class="info-card">
+                <h3>ඉතිහාසය</h3>
+                <div class="term-tabs"><button class="term-btn active">1 වාරය</button><button class="term-btn">2 වාරය</button><button class="term-btn">3 වාරය</button></div>
+                <button class="mod-link" onclick="openPdfFlipbook('ඉතිහාසය - මොඩියුල 1', 'history-m1.pdf')">📖 ඉතිහාසය මොඩියුල 1 (Flipbook)</button>
+            </div>
+
+            <div class="info-card">
+                <h3>තාක්ෂණවේදය</h3>
+                <div class="term-tabs"><button class="term-btn active">1 වාරය</button><button class="term-btn">2 වාරය</button><button class="term-btn">3 වාරය</button></div>
+                <button class="mod-link" onclick="openPdfFlipbook('තාක්ෂණවේදය - මොඩියුල 1', 'tech-m1.pdf')">📖 තාක්ෂණවේදය (Flipbook)</button>
             </div>
         </div>
     </section>
 
+    <!-- PDF 3D Flipbook Modal -->
+    <div class="flip-modal" id="flipModal">
+        <div class="modal-top">
+            <h3 id="bookTitle">මොඩියුලය</h3>
+            <button class="close-btn" onclick="closeFlipbook()">✖ වසන්න</button>
+        </div>
+
+        <div id="loadingText">PDF පොත සැකසෙමින් පවතී... කරුණාකර රැඳී සිටින්න...</div>
+        <div id="bookContainer"></div>
+
+        <div class="flip-controls" id="flipControls" style="display:none;">
+            <button class="ctrl-btn" id="prevBtn">◀ පෙර පිටුව</button>
+            <span id="pageIndicator" style="font-weight:700;">පිටුව 1</span>
+            <button class="ctrl-btn" id="nextBtn">ඊළඟ පිටුව ▶</button>
+        </div>
+    </div>
+
     <footer>
-        <p>&copy; 2026 GS Institute of Education. All Rights Reserved.</p>
+        <div class="footer-bottom"><p>&copy; 2026 GS Institute of Education. All Rights Reserved.</p></div>
     </footer>
+
+    <div id="protection-toast">Content is protected !!</div>
+
+    <!-- Libraries: PDF.js & StPageFlip -->
+    <script src="https://cloudflare.com"></script>
+    <script src="https://jsdelivr.net"></script>
     <script src="script.js"></script>
-</body>
-</html>
+
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+        let pageFlip = null;
+
+        // කඩදාසි පිටුවක් පෙරළෙන සැබෑ හඬ නිපදවීම (Realistic Paper Flip Sound)
+        function playPageFlipSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const duration = 0.22;
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const env = Math.sin((i / bufferSize) * Math.PI);
+                    data[i] = (Math.random() * 2 - 1) * env * 0.4;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1200, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + duration);
+
+                noise.connect(filter);
+                filter.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        async function openPdfFlipbook(title, pdfUrl) {
+            document.getElementById('bookTitle').textContent = title;
+            document.getElementById('flipModal').classList.add('open');
+            const loading = document.getElementById('loadingText');
+            const controls = document.getElementById('flipControls');
+            const container = document.getElementById('bookContainer');
+
+            loading.style.display = 'block';
+            loading.textContent = 'PDF පොත සැකසෙමින් පවතී... කරුණාකර රැඳී සිටින්න...';
+            controls.style.display = 'none';
+            container.innerHTML = '<div id="moduleBook"></div>';
+
+            if (pageFlip) {
+                pageFlip.destroy();
+                pageFlip = null;
+            }
+
+            try {
+                const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+                const bookEl = document.getElementById('moduleBook');
+
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale: 1.4 });
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+                    const pageDiv = document.createElement('div');
+                    pageDiv.className = 'pdf-page-box';
+                    pageDiv.appendChild(canvas);
+                    bookEl.appendChild(pageDiv);
+                }
+
+                loading.style.display = 'none';
+                controls.style.display = 'flex';
+
+                pageFlip = new St.PageFlip(bookEl, {
+                    width: 420,
+                    height: 580,
+                    size: "stretch",
+                    minWidth: 280,
+                    maxWidth: 500,
+                    minHeight: 380,
+                    maxHeight: 650,
+                    showCover: true
+                });
+
+                pageFlip.loadFromHTML(document.querySelectorAll('.pdf-page-box'));
+
+                document.getElementById('prevBtn').onclick = () => pageFlip.flipPrev();
+                document.getElementById('nextBtn').onclick = () => pageFlip.flipNext();
+
+                pageFlip.on('flip', (e) => {
+                    playPageFlipSound();
+                    document.getElementById('pageIndicator').textContent = `පිටුව ${e.data + 1} / ${pdf.numPages}`;
+                });
+
+                document.getElementById('pageIndicator').textContent = `පිටුව 1 / ${pdf.numPages}`;
+            } catch (error) {
+                loading.textContent = '⚠️ PDF ගොනුව හමු නොවීය! කරුණාකර නිවැරදි PDF ගොනුව GitHub වෙත Upload කර ඇත්දැයි බලන්න.';
+            }
+
