@@ -4,16 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GSIE - Secure Access Portal</title>
-    <link rel="preconnect" href="https:fonts.//googleapis.com">
-    <link rel="preconnect" href="https:fonts.//gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script>
-        (function() {
-            emailjs.init("ozJ6hz4d6PRGut1PQ");
-        })();
-    </script>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://cloudflare.com" async defer></script>
+    <script src="https://google.com" async defer></script>
     <style>
         * {
             box-sizing: border-box;
@@ -36,7 +31,7 @@
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
-            padding: 40px 32px;
+            padding: 36px 28px;
             width: 100%;
             max-width: 430px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
@@ -52,11 +47,11 @@
             padding: 5px 12px;
             border-radius: 999px;
             border: 1px solid rgba(56, 189, 248, 0.3);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .header-box {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
         .header-box h2 {
             font-size: 26px;
@@ -71,51 +66,6 @@
             color: #94a3b8;
             font-size: 14px;
         }
-        .social-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            background: rgba(15, 23, 42, 0.8);
-            color: #f1f5f9;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .social-btn:hover {
-            background: rgba(51, 65, 85, 0.8);
-            transform: translateY(-1px);
-        }
-        .divider {
-            text-align: center;
-            margin: 20px 0;
-            position: relative;
-            color: #64748b;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.8px;
-        }
-        .divider::before, .divider::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            width: 34%;
-            height: 1px;
-            background: rgba(148, 163, 184, 0.2);
-        }
-        .divider::before { left: 0; }
-        .divider::after { right: 0; }
         .input-group { margin-bottom: 18px; }
         .input-group label {
             display: block;
@@ -138,21 +88,15 @@
             border-color: #38bdf8;
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
         }
-        #otp-input {
-            font-family: 'JetBrains Mono', monospace;
-            text-align: center;
-            letter-spacing: 8px;
-            font-size: 22px;
-            font-weight: 700;
-        }
-        .turnstile-box {
+        .security-widget-box {
             display: flex;
             justify-content: center;
-            margin: 20px 0;
+            margin: 14px 0;
         }
         .primary-btn {
             width: 100%;
             padding: 13px;
+            margin-top: 10px;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: #ffffff;
             border: none;
@@ -163,165 +107,69 @@
             box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
         }
         .primary-btn:hover { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-        .primary-btn:disabled { background: #475569; cursor: not-allowed; }
-        .hidden { display: none; }
-        .alert-box {
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #bae6fd;
-            padding: 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            margin-bottom: 18px;
-            text-align: center;
-            line-height: 1.6;
-        }
         .error-text {
             color: #f87171;
             font-size: 13px;
+            font-weight: 500;
             text-align: center;
             margin-top: 14px;
         }
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 18px;
-            color: #94a3b8;
-            font-size: 13px;
-            text-decoration: none;
-        }
     </style>
 </head>
-<body>
+    <body>
     <div class="login-card">
         <div class="header-box">
-            <span class="badge">GSIE Protect Shield</span>
+            <span class="badge">GSIE Dual Shield</span>
             <h2>Secure Access Portal</h2>
-            <p>Verify your identity to enter the website</p>
+            <p>Complete both security checks to enter</p>
         </div>
-        <div id="step-1">
-            <div class="social-buttons">
-                <button type="button" class="social-btn" onclick="socialLogin('Google')">
-                    <strong>G</strong> Continue with Google
-                </button>
-                <button type="button" class="social-btn" onclick="socialLogin('Meta')">
-                    <strong>f</strong> Continue with Meta
-                </button>
-                <button type="button" class="social-btn" onclick="socialLogin('Apple')">
-                    <strong>&#63743;</strong> Continue with Apple
-                </button>
+
+        <form onsubmit="handleDualVerify(event)">
+            <div class="input-group">
+                <label for="user-name">Your Name or Email</label>
+                <input type="text" id="user-name" placeholder="Enter your name or email" required>
             </div>
-            <div class="divider">OR SIGN IN WITH EMAIL</div>
-            <form id="email-form" onsubmit="handleSendCode(event)">
-                <div class="input-group">
-                    <label for="user-email">Email Address</label>
-                    <input type="email" id="user-email" placeholder="name@example.com" required>
-                </div>
-                <div class="turnstile-box">
-                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAG5QqxigQjeWT4YO" data-theme="dark"></div>
-                </div>
-                <button type="submit" id="send-btn" class="primary-btn">Send Security Code</button>
-            </form>
-        </div>
-        <div id="step-2" class="hidden">
-            <div class="alert-box" id="otp-notice"></div>
-            <form onsubmit="handleVerifyCode(event)">
-                <div class="input-group">
-                    <label for="otp-input">Enter 6-Digit Verification Code</label>
-                    <input type="text" id="otp-input" maxlength="6" placeholder="000000" required>
-                </div>
-                <button type="submit" class="primary-btn">Verify & Enter Website</button>
-            </form>
-            <a href="#" class="back-link" onclick="resetLogin()">&larr; Use a different email</a>
-        </div>
+
+            <!-- 1. Cloudflare Turnstile -->
+            <div class="security-widget-box">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAG5QqxigQjeWT4YO" data-theme="dark"></div>
+            </div>
+
+            <!-- 2. Google reCAPTCHA -->
+            <div class="security-widget-box">
+                <div class="g-recaptcha" data-sitekey="6LcaWE0uAAAAAMrNA1gC5zASquSw2A2uX2CK8sOn" data-theme="dark"></div>
+            </div>
+
+            <button type="submit" class="primary-btn">Verify & Enter Website</button>
+        </form>
+
         <p id="error-msg" class="error-text"></p>
     </div>
 
     <script>
-        var generatedOTP = "";
-        var currentUserEmail = "";
+        function handleDualVerify(event) {
+            event.preventDefault();
+            var errorEl = document.getElementById("error-msg");
+            errorEl.textContent = "";
 
-        function socialLogin(provider) {
-            showError("");
             var turnstileResponse = document.querySelector('[name="cf-turnstile-response"]');
             if (!turnstileResponse || !turnstileResponse.value) {
-                showError("Please complete the Cloudflare Security Check first.");
+                errorEl.textContent = "Please complete the Cloudflare Security Check first.";
                 return;
             }
-            var email = prompt("Enter the email address linked to your " + provider + " account:");
-            if (email && email.indexOf("@") !== -1) {
-                currentUserEmail = email.trim();
-                sendRealOTP(currentUserEmail, provider);
-            } else if (email !== null) {
-                showError("Please enter a valid email address.");
-            }
-        }
 
-        function handleSendCode(event) {
-            event.preventDefault();
-            showError("");
-            var turnstileResponse = document.querySelector('[name="cf-turnstile-response"]');
-            if (!turnstileResponse || !turnstileResponse.value) {
-                showError("Please complete the Cloudflare Security Check.");
+            var recaptchaResponse = grecaptcha.getResponse();
+            if (!recaptchaResponse) {
+                errorEl.textContent = "Please check the 'I am not a robot' reCAPTCHA box.";
                 return;
             }
-            var email = document.getElementById("user-email").value.trim();
-                
-            currentUserEmail = email;
-            sendRealOTP(email, "Email");
-        }
 
-        function sendRealOTP(email, method) {
-            var sendBtn = document.getElementById("send-btn");
-            sendBtn.disabled = true;
-            sendBtn.textContent = "Sending Verification Code...";
-            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-            var expiryDate = new Date(Date.now() + 15 * 60000);
-            var expiryTimeStr = expiryDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            emailjs.send("service_12l42h6", "template_1ab0nl9", {
-                email: email,
-                passcode: generatedOTP,
-                time: expiryTimeStr
-            }).then(function() {
-                sendBtn.disabled = false;
-                sendBtn.textContent = "Send Security Code";
-                document.getElementById("step-1").classList.add("hidden");
-                document.getElementById("step-2").classList.remove("hidden");
-                document.getElementById("otp-notice").innerHTML = 
-                    "A 6-digit security code has been sent to <strong>" + email + "</strong> (" + method + ").<br>" +
-                    "Please check your Inbox or Spam folder.";
-            }, function(error) {
-                sendBtn.disabled = false;
-                sendBtn.textContent = "Send Security Code";
-                showError("Failed to send verification email. Please try again.");
-                console.error("EmailJS Error:", error);
-            });
-        }
-
-        function handleVerifyCode(event) {
-            event.preventDefault();
-            var enteredCode = document.getElementById("otp-input").value.trim();
-            if (enteredCode === generatedOTP) {
-                localStorage.setItem("gsie_logged_in", "true");
-                localStorage.setItem("gsie_user_email", currentUserEmail);
-                alert("Verification successful! Welcome to GSIE.");
-                window.location.href = "../index.html";
-            } else {
-                showError("Invalid verification code. Please check and try again.");
-            }
-        }
-
-        function resetLogin() {
-            document.getElementById("step-2").classList.add("hidden");
-            document.getElementById("step-1").classList.remove("hidden");
-            document.getElementById("otp-input").value = "";
-            showError("");
-        }
-
-        function showError(msg) {
-            document.getElementById("error-msg").textContent = msg;
+            var user = document.getElementById("user-name").value.trim();
+            localStorage.setItem("gsie_logged_in", "true");
+            localStorage.setItem("gsie_user_name", user);
+            window.location.href = "../index.html";
         }
     </script>
 </body>
 </html>
+
