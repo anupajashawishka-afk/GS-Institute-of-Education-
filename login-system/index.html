@@ -266,6 +266,7 @@
                 return;
             }
             var email = document.getElementById("user-email").value.trim();
+                
             currentUserEmail = email;
             sendRealOTP(email, "Email");
         }
@@ -278,7 +279,7 @@
             var expiryDate = new Date(Date.now() + 15 * 60000);
             var expiryTimeStr = expiryDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-            emailjs.send("service_12l42h6", "hw3zzus", {
+            emailjs.send("service_12l42h6", "template_hw3zzus", {
                 email: email,
                 passcode: generatedOTP,
                 time: expiryTimeStr
