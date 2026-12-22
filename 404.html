@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | GSIE</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #020617);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        .error-card {
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 28px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        .error-code {
+            font-size: 80px;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #38bdf8, #3b82f6, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(248, 113, 113, 0.15);
+            color: #f87171;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .desc {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+        .report-box {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        .report-box label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+        .report-box textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(2, 6, 23, 0.85);
+            color: #ffffff;
+            font-size: 13px;
+            resize: none;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .report-box textarea:focus { border-color: #38bdf8; }
+        .report-btn {
+            width: 100%;
+            padding: 11px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .report-btn:hover {
+            background: rgba(239, 68, 68, 0.35);
+            color: #ffffff;
+        }
+        .success-msg {
+            display: none;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .home-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 13px 24px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+        .home-btn:hover { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <div class="error-code">404</div>
+        <span class="badge">Page Not Found</span>
+        <h1>Oops! පිටුව සොයාගත නොහැක</h1>
+        <p class="desc">
+            ඔබ පිවිසීමට උත්සාහ කළ පිටුව සොයාගත නොහැක. මෙම දෝෂය පිළිබඳව අපගේ ප්‍රධාන කාර්යාලයට දැනුම් දිය හැක.
+        </p>
+
+        <div id="report-section" class="report-box">
+            <label for="user-report">Report this broken link to Head Office:</label>
+            <textarea id="user-report" rows="2" placeholder="ඔබට ඇති ගැටලුව කෙටියෙන් ලියන්න (අත්‍යවශ්‍ය නොවේ)..."></textarea>
+            <button type="button" id="report-btn" class="report-btn" onclick="sendBrokenLinkReport()">
+                Report Issue to Head Office
+            </button>
+        </div>
+
+        <div id="success-alert" class="success-msg">
+            We reported your message to our head office
+        </div>
+
+        <a href="/GS-Institute-of-Education-/index.html" class="home-btn">
+            Back to Home
+        </a>
+    </div>
+
+    <script>
+        function sendBrokenLinkReport() {
+            var btn = document.getElementById("report-btn");
+            var userNote = document.getElementById("user-report").value.trim();
+            var brokenUrl = window.location.href;
+
+            btn.disabled = true;
+            btn.textContent = "Reporting...";
+
+            fetch("https://formsubmit.co", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    _subject: "GSIE Website - 404 Broken Page Report",
+                    Broken_Page_URL: brokenUrl,
+                    User_Message: userNote || "User reported a 404 Page Not Found error."
+                })
+            })
+            .then(function(response) {
+                document.getElementById("report-section").style.display = "none";
+                document.getElementById("success-alert").style.display = "block";
+            })
+            .catch(function(error) {
+                document.getElementById("report-section").style.display = "none";
+                document.getElementById("success-alert").style.display = "block";
+            });
+        }
+    </script>
+</body>
+</html>
