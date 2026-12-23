@@ -1,658 +1,786 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GSIE | Dual Shield Security</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <!-- Cloudflare Turnstile -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-            async defer></script>
-
-    <!-- Google reCAPTCHA v2 -->
-    <script src="https://www.google.com/recaptcha/api.js"
-            async defer></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        :root {
-            --purple: #8b5cf6;
-            --blue: #6366f1;
-            --light: #c4b5fd;
-            --text: #f8fafc;
-            --muted: #a5b4cc;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 22px;
-
-            background:
-                radial-gradient(circle at 10% 10%, #4c1d95, transparent 35%),
-                radial-gradient(circle at 90% 90%, #312e81, transparent 40%),
-                #080b1c;
-
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        .background-glow {
-            position: fixed;
-            width: 320px;
-            height: 320px;
-            border-radius: 50%;
-            background: rgba(139, 92, 246, 0.15);
-            filter: blur(90px);
-            animation: floating 8s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .glow-one {
-            top: -100px;
-            left: -100px;
-        }
-
-        .glow-two {
-            bottom: -100px;
-            right: -100px;
-            animation-delay: 2s;
-        }
-
-        @keyframes floating {
-            0%, 100% {
-                transform: translate(0, 0);
-            }
-            50% {
-                transform: translate(25px, -20px);
-            }
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 460px;
-            position: relative;
-            z-index: 1;
-
-            padding: 38px 30px;
-
-            border-radius: 24px;
-            border: 1px solid rgba(255,255,255,.13);
-
-            background: rgba(20, 20, 48, .86);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-
-            box-shadow: 0 30px 80px rgba(0,0,0,.5);
-
-            animation: appear .8s ease both;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(25px) scale(.97);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .logo {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 15px;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            border-radius: 19px;
-            background: linear-gradient(135deg, #8b5cf6, #4f46e5);
-
-            font-size: 25px;
-            font-weight: 800;
-
-            box-shadow: 0 8px 30px rgba(139,92,246,.35);
-        }
-
-        .header-box {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 14px;
-            margin-bottom: 13px;
-
-            border-radius: 999px;
-            border: 1px solid rgba(167,139,250,.35);
-
-            background: rgba(139,92,246,.15);
-            color: #c4b5fd;
-
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-        }
-
-        h1 {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: -.7px;
-            margin-bottom: 9px;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .input-group {
-            margin-bottom: 19px;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-
-            color: #ddd6fe;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .input-group input {
-            display: block;
-            width: 100%;
-            height: 49px;
-
-            padding: 0 15px;
-
-            border: 1px solid rgba(196,181,253,.2);
-            border-radius: 11px;
-
-            background: rgba(8,11,28,.8);
-            color: white;
-
-            font-size: 14px;
-            outline: none;
-            transition: .25s;
-        }
-
-        .input-group input:focus {
-            border-color: var(--purple);
-            box-shadow: 0 0 0 4px rgba(139,92,246,.14);
-        }
-
-        .input-group input::placeholder {
-            color: #64748b;
-        }
-
-        .security-title {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-
-            margin: 20px 0 12px;
-
-            color: #ddd6fe;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .security-number {
-            width: 23px;
-            height: 23px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 7px;
-            background: rgba(139,92,246,.2);
-            color: #c4b5fd;
-        }
-
-        .security-widget-box {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            min-height: 75px;
-            margin-bottom: 12px;
-            padding: 8px;
-
-            border: 1px solid rgba(255,255,255,.08);
-            border-radius: 12px;
-
-            background: rgba(8,11,28,.5);
-            overflow: hidden;
-        }
-
-        .primary-btn {
-            width: 100%;
-            min-height: 51px;
-            margin-top: 17px;
-
-            border: none;
-            border-radius: 12px;
-
-            background: linear-gradient(135deg, #8b5cf6, #4f46e5);
-            color: white;
-
-            font-size: 14px;
-            font-weight: 800;
-
-            cursor: pointer;
-            transition: .3s;
-
-            box-shadow: 0 7px 25px rgba(99,102,241,.25);
-        }
-
-        .primary-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(139,92,246,.4);
-        }
-
-        .primary-btn:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-        }
-
-        .error-text,
-        .success-text {
-            min-height: 20px;
-            margin-top: 14px;
-
-            text-align: center;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .error-text {
-            color: #fca5a5;
-        }
-
-        .success-text {
-            color: #86efac;
-        }
-
-        .footer {
-            margin-top: 25px;
-            padding-top: 17px;
-
-            border-top: 1px solid rgba(255,255,255,.08);
-
-            text-align: center;
-            color: #64748b;
-            font-size: 10px;
-            line-height: 1.8;
-        }
-
-        .loading-dot {
-            display: inline-block;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: .35; }
-            50% { opacity: 1; }
-        }
-
-        @media(max-width:480px) {
-            .login-card {
-                padding: 30px 19px;
-            }
-
-            h1 {
-                font-size: 22px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171333">
+<title>GS Institute of Education | Secure Access</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+    --purple: #8755df;
+    --purple-light: #b99aff;
+    --blue: #6269e9;
+    --background: #100d25;
+    --panel: rgba(34, 28, 65, .91);
+    --text: #f8f7ff;
+    --muted: #b8b1d1;
+    --success: #86efac;
+    --danger: #fda4af;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, #47247d 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #292b72 0, transparent 37%),
+        var(--background);
+    overflow-x: hidden;
+}
+
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    pointer-events: none;
+    animation: float 9s ease-in-out infinite;
+}
+
+.glow.one {
+    top: -100px;
+    left: -100px;
+    background: #9333ea;
+}
+
+.glow.two {
+    right: -100px;
+    bottom: -100px;
+    background: #4f46e5;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(25px, -25px); }
+}
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 30px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: var(--panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 25px 80px rgba(0,0,0,.45);
+    animation: enter .7s ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #a879f7, #5147bd);
+    box-shadow: 0 8px 30px rgba(139,92,246,.3);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 13px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(185,154,255,.3);
+    border-radius: 50px;
+    background: rgba(139,92,246,.13);
+    color: var(--purple-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 15px;
+    color: #e4d8ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+    background: rgba(139,92,246,.22);
+    color: #d9c5ff;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e3dcf7;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid rgba(196,181,253,.22);
+    border-radius: 11px;
+    outline: none;
+    background: rgba(12,10,30,.8);
+    color: white;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.field input:focus {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 4px rgba(139,92,246,.15);
+}
+
+.field input::placeholder {
+    color: #8981a4;
+}
+
+.widget-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    margin: 12px 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    background: rgba(10,8,25,.6);
+}
+
+.primary-btn {
+    width: 100%;
+    min-height: 51px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9864ed, #5455d6);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 25px rgba(99,102,241,.25);
+    transition: .25s;
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(139,92,246,.4);
+}
+
+.primary-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    display: block;
+    width: 100%;
+    margin-top: 13px;
+    padding: 10px;
+    border: 1px solid rgba(196,181,253,.2);
+    border-radius: 10px;
+    background: transparent;
+    color: #d5c5ff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.message {
+    min-height: 20px;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+.otp-input {
+    text-align: center;
+    font-size: 24px !important;
+    font-weight: 800;
+    letter-spacing: 9px;
+}
+
+.notice {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid rgba(185,154,255,.17);
+    border-radius: 10px;
+    background: rgba(139,92,246,.09);
+    color: #cfc4eb;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.footer {
+    margin-top: 25px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+    color: #817a9d;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+@media(max-width:520px) {
+    body { padding: 13px; }
+    .login-card { padding: 27px 18px; }
+    h1 { font-size: 22px; }
+    .widget-box { overflow-x: auto; }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-    <main class="login-card">
+<main class="login-card">
 
-        <header class="header-box">
+    <header class="brand">
+        <div class="logo">GS</div>
+        <span class="badge">GSIE DIGITAL IDENTITY</span>
+        <h1>Secure Access Portal</h1>
+        <p class="subtitle">
+            GS Institute of Education<br>
+            Your unified institutional access portal
+        </p>
+    </header>
 
-            <div class="logo">GS</div>
+    <!-- STEP 01: CAPTCHA -->
 
-            <span class="badge">GSIE DUAL SHIELD</span>
+    <section id="securityStep">
 
-            <h1>Secure Access Portal</h1>
+        <div class="step-label">
+            <span class="step-number">01</span>
+            Security Verification
+        </div>
 
-            <p class="subtitle">
-                GS Institute of Education<br>
-                Authorized Teacher Access Only
-            </p>
+        <p class="subtitle">
+            Complete both security checks before entering your details.
+        </p>
 
-        </header>
+        <div class="widget-box">
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAAG5QqxigQjeWT4YO"
+                 data-theme="dark"
+                 data-callback="onTurnstileSuccess"
+                 data-error-callback="onTurnstileError"
+                 data-expired-callback="onTurnstileExpired">
+            </div>
+        </div>
 
-        <form id="teacherLoginForm">
+        <div class="widget-box">
+            <div class="g-recaptcha"
+                 data-sitekey="6LcaWE0uAAAAAMrNA1gC5zASquSw2A2uX2CK8sOn"
+                 data-theme="dark"
+                 data-callback="onRecaptchaSuccess"
+                 data-expired-callback="onRecaptchaExpired">
+            </div>
+        </div>
 
-            <div class="input-group">
+        <p id="securityMessage" class="message" aria-live="polite"></p>
 
-                <label for="user-email">Teacher Email Address</label>
+    </section>
 
+
+    <!-- STEP 02: NAME AND EMAIL -->
+
+    <section id="detailsStep" hidden>
+
+        <div class="step-label">
+            <span class="step-number">02</span>
+            Personal Information
+        </div>
+
+        <p class="subtitle">
+            Security checks completed. Enter your name and email address.
+        </p>
+
+        <form id="sendCodeForm">
+
+            <div class="field">
+                <label for="fullName">Full Name</label>
                 <input
+                    id="fullName"
+                    type="text"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="emailAddress">Email Address</label>
+                <input
+                    id="emailAddress"
                     type="email"
-                    id="user-email"
-                    name="email"
-                    placeholder="Enter your registered email"
-                    autocomplete="username"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
                     maxlength="254"
-                    required
-                >
-
+                    required>
             </div>
 
-            <div class="input-group">
-
-                <label for="user-password">Password</label>
-
-                <input
-                    type="password"
-                    id="user-password"
-                    name="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
-
-            </div>
-
-            <!-- SECURITY CHECK 01 -->
-
-            <div class="security-title">
-                <span class="security-number">1</span>
-                Cloudflare Turnstile Verification
-            </div>
-
-            <div class="security-widget-box">
-
-                <div
-                    class="cf-turnstile"
-                    data-sitekey="0x4AAAAAAG5QqxigQjeWT4YO"
-                    data-theme="dark"
-                    data-callback="onTurnstileSuccess"
-                    data-error-callback="onTurnstileError"
-                    data-expired-callback="onTurnstileExpired">
-                </div>
-
-            </div>
-
-            <!-- SECURITY CHECK 02 -->
-
-            <div class="security-title">
-                <span class="security-number">2</span>
-                Google reCAPTCHA Verification
-            </div>
-
-            <div class="security-widget-box">
-
-                <div
-                    class="g-recaptcha"
-                    data-sitekey="6LcaWE0uAAAAAMrNA1gC5zASquSw2A2uX2CK8sOn"
-                    data-theme="dark"
-                    data-callback="onRecaptchaSuccess"
-                    data-expired-callback="onRecaptchaExpired">
-                </div>
-
-            </div>
-
-            <button
-                type="submit"
-                class="primary-btn"
-                id="submitBtn">
-
-                Verify & Enter Teacher Portal
-
+            <button class="primary-btn" id="sendCodeButton" type="submit">
+                Send Verification Code
             </button>
 
         </form>
 
-        <p id="error-msg" class="error-text" role="alert" aria-live="polite"></p>
+        <button class="secondary-btn" type="button" onclick="goBackToSecurity()">
+            Back to Security Verification
+        </button>
 
-        <p id="success-msg" class="success-text" aria-live="polite"></p>
+        <p id="detailsMessage" class="message" aria-live="polite"></p>
 
-        <footer class="footer">
-            GS INSTITUTE OF EDUCATION<br>
-            Secure Digital Teacher Portal<br>
-            Protected Access Environment
-        </footer>
+    </section>
 
-    </main>
 
-    <script>
-        "use strict";
+    <!-- STEP 03: EMAIL OTP -->
 
-        /*
-         * IMPORTANT:
-         * Replace this URL with your deployed backend endpoint.
-         * Never put CAPTCHA secret keys in this HTML file.
-         */
+    <section id="otpStep" hidden>
 
-        const API_URL =
-            "https://YOUR-WORKER.workers.dev/api/teacher-login";
+        <div class="step-label">
+            <span class="step-number">03</span>
+            Email Verification
+        </div>
 
-        let turnstileCompleted = false;
-        let recaptchaCompleted = false;
+        <p class="subtitle">
+            A six-digit verification code has been sent to:
+        </p>
 
-        const form = document.getElementById("teacherLoginForm");
-        const submitBtn = document.getElementById("submitBtn");
+        <p id="emailPreview"
+           style="color:#d4baff;font-size:13px;font-weight:800;margin-top:9px;word-break:break-word;">
+        </p>
 
-        const errorMsg = document.getElementById("error-msg");
-        const successMsg = document.getElementById("success-msg");
+        <form id="verifyCodeForm">
 
+            <div class="field" style="margin-top:22px;">
+                <label for="otpCode">Enter Six-Digit Code</label>
+                <input
+                    id="otpCode"
+                    class="otp-input"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    placeholder="000000"
+                    autocomplete="one-time-code"
+                    required>
+            </div>
 
-        // Cloudflare callbacks
+            <button class="primary-btn" id="verifyButton" type="submit">
+                Verify Code & Continue
+            </button>
 
-        function onTurnstileSuccess() {
-            turnstileCompleted = true;
-        }
+        </form>
 
-        function onTurnstileError() {
-            turnstileCompleted = false;
-            showError("Cloudflare verification failed. Please try again.");
-        }
+        <div class="notice">
+            The verification code expires after 10 minutes.
+            Never share this code with anyone.
+        </div>
 
-        function onTurnstileExpired() {
-            turnstileCompleted = false;
-            showError("Cloudflare verification expired. Please verify again.");
-        }
+        <button class="secondary-btn" type="button" onclick="startAgain()">
+            Didn't receive a code? Start again
+        </button>
 
+        <p id="otpMessage" class="message" aria-live="polite"></p>
 
-        // Google callbacks
+    </section>
 
-        function onRecaptchaSuccess() {
-            recaptchaCompleted = true;
-        }
 
-        function onRecaptchaExpired() {
-            recaptchaCompleted = false;
-            showError("Google verification expired. Please verify again.");
-        }
+    <!-- STEP 04: SUCCESS -->
 
+    <section id="successStep" hidden>
 
-        // Display messages
+        <div style="text-align:center;padding:15px 0;">
+            <div style="font-size:48px;margin-bottom:12px;">✓</div>
+            <h2 style="font-size:22px;margin-bottom:10px;">Verification Successful</h2>
+            <p class="subtitle">
+                Your email address has been verified.
+            </p>
 
-        function showError(message) {
-            errorMsg.textContent = message;
-            successMsg.textContent = "";
-        }
+            <div class="notice" style="margin-top:20px;">
+                Your GSIE Username:
+                <strong id="generatedUsername"
+                        style="display:block;color:#d8c4ff;font-size:17px;margin-top:7px;">
+                </strong>
+            </div>
 
-        function showSuccess(message) {
-            successMsg.textContent = message;
-            errorMsg.textContent = "";
-        }
+            <p id="redirectMessage" class="message success">
+                Opening the main portal...
+            </p>
+        </div>
 
+    </section>
 
-        // Reset both security checks
 
-        function resetSecurityChecks() {
+    <footer class="footer">
+        GS INSTITUTE OF EDUCATION<br>
+        MAIN DIGITAL ACCESS PORTAL<br>
+        Secure Identity Verification System
+    </footer>
 
-            turnstileCompleted = false;
-            recaptchaCompleted = false;
+</main>
 
-            if (window.turnstile) {
-                window.turnstile.reset();
-            }
 
-            if (window.grecaptcha) {
-                window.grecaptcha.reset();
-            }
-        }
+<script>
+"use strict";
 
+/*
+  IMPORTANT CONFIGURATION
 
-        // Main Login Handler
+  Change API_BASE to your deployed Cloudflare Worker URL.
+  Example:
+  https://gsie-auth.your-account.workers.dev
+*/
 
-        form.addEventListener("submit", async function(event) {
+const API_BASE = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
 
-            event.preventDefault();
+/*
+  This is the main page of the GitHub Pages website.
+  Change it if your main page has a different path.
+*/
 
-            showError("");
+const MAIN_SITE_URL = "../index.html";
 
-            if (!turnstileCompleted) {
-                showError("Please complete Cloudflare verification.");
-                return;
-            }
+let turnstileToken = "";
+let recaptchaToken = "";
+let verifiedEmail = "";
+let verifiedName = "";
 
-            if (!recaptchaCompleted) {
-                showError("Please complete Google reCAPTCHA verification.");
-                return;
-            }
+const securityStep = document.getElementById("securityStep");
+const detailsStep = document.getElementById("detailsStep");
+const otpStep = document.getElementById("otpStep");
+const successStep = document.getElementById("successStep");
 
-            if (!window.grecaptcha || !window.turnstile) {
-                showError("Security services are not available. Refresh the page.");
-                return;
-            }
 
-            const email =
-                document.getElementById("user-email").value.trim();
+function showMessage(elementId, text, type = "error") {
+    const element = document.getElementById(elementId);
+    element.textContent = text;
+    element.className = "message " + type;
+}
 
-            const password =
-                document.getElementById("user-password").value;
 
-            const turnstileToken =
-                document.querySelector(
-                    '[name="cf-turnstile-response"]'
-                )?.value;
+/* CAPTCHA CALLBACKS */
 
-            const recaptchaToken =
-                window.grecaptcha.getResponse();
+window.onTurnstileSuccess = function(token) {
+    turnstileToken = token;
+    checkBothSecurityMethods();
+};
 
-            if (!turnstileToken || !recaptchaToken) {
-                showError("One or both security tokens are missing.");
-                resetSecurityChecks();
-                return;
-            }
+window.onTurnstileError = function() {
+    turnstileToken = "";
+    showMessage("securityMessage",
+        "Cloudflare verification failed. Please try again.");
+};
 
-            /*
-             * A CAPTCHA-only front end is not a secure login.
-             * Do not pretend authentication succeeded if the
-             * protected backend has not been configured.
-             */
+window.onTurnstileExpired = function() {
+    turnstileToken = "";
+    showMessage("securityMessage",
+        "Cloudflare verification expired. Please verify again.");
+};
 
-            if (API_URL.includes("YOUR-WORKER")) {
-                showError(
-                    "Backend security is not configured yet. " +
-                    "Please connect the GSIE authentication server."
-                );
-                resetSecurityChecks();
-                return;
-            }
+window.onRecaptchaSuccess = function(token) {
+    recaptchaToken = token;
+    checkBothSecurityMethods();
+};
 
-            submitBtn.disabled = true;
-            submitBtn.innerHTML =
-                '<span class="loading-dot">●</span> Verifying Security...';
+window.onRecaptchaExpired = function() {
+    recaptchaToken = "";
+    showMessage("securityMessage",
+        "Google verification expired. Please verify again.");
+};
 
-            try {
 
-                const response = await fetch(API_URL, {
+/* OPEN PERSONAL DETAILS ONLY AFTER BOTH CHECKS */
 
-                    method: "POST",
+function checkBothSecurityMethods() {
 
-                    credentials: "include",
+    if (turnstileToken && recaptchaToken) {
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+        showMessage("securityMessage",
+            "Both security checks completed successfully.",
+            "success"
+        );
 
-                    body: JSON.stringify({
+        setTimeout(() => {
+            securityStep.hidden = true;
+            detailsStep.hidden = false;
+        }, 500);
+    }
+}
 
-                        email: email,
-                        password: password,
 
-                        turnstileToken: turnstileToken,
-                        recaptchaToken: recaptchaToken
+/* COMMON API FUNCTION */
 
-                    })
+async function apiRequest(endpoint, data) {
 
-                });
+    if (API_BASE.includes("YOUR-WORKER-NAME")) {
+        throw new Error("Please configure your Cloudflare Worker API URL first.");
+    }
 
-                const result = await response.json();
+    const response = await fetch(API_BASE + endpoint, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
 
-                if (!response.ok || result.success !== true) {
-                    throw new Error(
-                        result.message ||
-                        "Login verification failed."
-                    );
-                }
+    let result;
 
-                showSuccess("Verification successful. Opening Teacher Portal...");
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("The security server returned an invalid response.");
+    }
 
-                /*
-                 * The backend must have established a valid
-                 * server-side session before returning success.
-                 */
+    if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Verification failed.");
+    }
 
-                window.location.assign("teacher-dashboard.html");
+    return result;
+}
 
-            } catch (error) {
 
-                showError(
-                    error.message ||
-                    "Unable to connect to the security server."
-                );
+/* STEP 02: SEND OTP */
 
-                resetSecurityChecks();
+document.getElementById("sendCodeForm")
+.addEventListener("submit", async function(event) {
 
-            } finally {
+    event.preventDefault();
 
-                submitBtn.disabled = false;
+    const button = document.getElementById("sendCodeButton");
 
-                submitBtn.textContent =
-                    "Verify & Enter Teacher Portal";
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("emailAddress").value.trim().toLowerCase();
 
-            }
+    if (fullName.length < 2) {
+        showMessage("detailsMessage", "Please enter your full name.");
+        return;
+    }
 
+    if (!turnstileToken || !recaptchaToken) {
+        showMessage("detailsMessage", "Please complete the security checks again.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending Verification Code...";
+
+    try {
+
+        const result = await apiRequest("/api/send-code", {
+            fullName,
+            email,
+            turnstileToken,
+            recaptchaToken
         });
 
-    </script>
+        verifiedEmail = email;
+        verifiedName = fullName;
+
+        document.getElementById("emailPreview").textContent = email;
+
+        detailsStep.hidden = true;
+        otpStep.hidden = false;
+
+        showMessage("otpMessage", result.message, "success");
+
+    } catch (error) {
+
+        showMessage("detailsMessage", error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Send Verification Code";
+
+    }
+
+});
+
+
+/* STEP 03: VERIFY OTP */
+
+document.getElementById("verifyCodeForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("verifyButton");
+
+    const code = document.getElementById("otpCode").value.trim();
+
+    if (!/^\d{6}$/.test(code)) {
+        showMessage("otpMessage", "Please enter a valid six-digit code.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Verifying Code...";
+
+    try {
+
+        const result = await apiRequest("/api/verify-code", {
+            email: verifiedEmail,
+            code
+        });
+
+        otpStep.hidden = true;
+        successStep.hidden = false;
+
+        document.getElementById("generatedUsername").textContent =
+            result.username;
+
+        showMessage("otpMessage", "", "success");
+
+        /*
+          Server must have created the authenticated session
+          before this redirect happens.
+        */
+
+        setTimeout(() => {
+            window.location.assign(MAIN_SITE_URL);
+        }, 1800);
+
+    } catch (error) {
+
+        showMessage("otpMessage", error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Verify Code & Continue";
+
+    }
+
+});
+
+
+/* RETURN TO CAPTCHA */
+
+function goBackToSecurity() {
+
+    detailsStep.hidden = true;
+    otpStep.hidden = true;
+    successStep.hidden = true;
+
+    securityStep.hidden = false;
+
+    turnstileToken = "";
+    recaptchaToken = "";
+
+    if (window.turnstile) {
+        window.turnstile.reset();
+    }
+
+    if (window.grecaptcha) {
+        window.grecaptcha.reset();
+    }
+
+}
+
+
+/* START AGAIN */
+
+function startAgain() {
+
+    verifiedEmail = "";
+    verifiedName = "";
+
+    document.getElementById("otpCode").value = "";
+
+    goBackToSecurity();
+
+}
+
+</script>
 
 </body>
 </html>
