@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b3b9b" />
+  <meta name="description" content="GS Institute of Education Teacher Portal" />
+  <title>Teacher Dashboard | GS Institute of Education</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--purple:#6845a6;--purple-dark:#39245f;--purple-deep:#25163f;--lavender:#eee8fb;--lavender-2:#f7f4fd;--ink:#26213a;--muted:#817b93;--line:#ece8f3;--white:#fff;--shadow:0 18px 48px rgba(69,47,112,.11);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:#f8f6fc;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.is-hidden{display:none!important}.ambient{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.45}.ambient-one{width:340px;height:340px;top:-160px;right:10%;background:#e9dfff}.ambient-two{width:280px;height:280px;bottom:-160px;left:-100px;background:#dce9ff}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#987cbd;margin:0 0 10px}.muted{color:var(--muted)}
+/* Login view */
+.login-page{min-height:100vh;display:grid;grid-template-columns:minmax(420px,1.12fr) minmax(390px,.88fr);padding:24px;gap:24px;max-width:1600px;margin:auto}.login-intro{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 48px);border-radius:30px;padding:38px 44px 28px;background:linear-gradient(145deg,#39245f 0%,#5a3b91 52%,#8d6bc2 100%);color:white;display:flex;flex-direction:column;box-shadow:0 25px 70px rgba(52,31,91,.2)}.login-intro:before,.login-intro:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;z-index:-1}.login-intro:before{width:550px;height:550px;right:-240px;top:120px}.login-intro:after{width:370px;height:370px;right:-155px;top:210px}.intro-topline{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e4d9ff);color:#583887;font-family:Manrope,sans-serif;font-weight:900;font-size:20px;box-shadow:0 8px 24px #21123c42}.intro-topline h1{font:800 18px Manrope,sans-serif;letter-spacing:.1px;margin:0}.intro-topline h1 span{font-weight:500;opacity:.8}.intro-topline .eyebrow{color:#d7c9f3;font-size:8px;margin-bottom:4px}.intro-copy{margin-top:clamp(48px,8vh,92px);max-width:570px;position:relative;z-index:2}.pill{display:inline-flex;align-items:center;gap:8px;border-radius:30px;padding:8px 12px;font-size:9px;letter-spacing:1.3px;font-weight:800}.pill-light{color:white;background:#ffffff1c;border:1px solid #ffffff2c}.status-dot{width:7px;height:7px;border-radius:100%;background:#9be7bd;box-shadow:0 0 0 4px #9be7bd22}.intro-copy h2{font:800 clamp(34px,4vw,58px)/1.1 Manrope,sans-serif;letter-spacing:-2px;margin:22px 0 15px}.intro-copy h2 em{font-style:normal;color:#d8c5ff}.intro-copy p{font-size:14px;line-height:1.8;color:#e0d8f0;max-width:470px;margin:0}.teacher-illustration-wrap{margin-top:auto;position:relative;z-index:1;width:min(100%,690px);align-self:center;padding-top:10px}.teacher-illustration{display:block;width:100%;max-height:330px;object-fit:contain;object-position:center bottom;border-radius:20px;filter:drop-shadow(0 18px 22px #20103d28);animation:floatIn 1.1s ease both}.intro-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;color:#d9ccec;font-size:10px;letter-spacing:.3px}.login-side{display:grid;place-items:center;padding:34px 4vw}.login-card{width:min(100%,440px);animation:riseIn .8s ease both}.login-heading{text-align:center;margin:0 auto 29px}.login-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#eee5ff,#f8f3ff);color:#7652b3;font-size:22px;margin:0 auto 18px;box-shadow:0 9px 24px #6942a31c}.login-heading h2{font:800 28px Manrope,sans-serif;letter-spacing:-.9px;margin:0 0 9px}.login-heading>p:last-child{font-size:13px;margin:0}.login-form{display:flex;flex-direction:column}.login-form>label{font-size:12px;font-weight:700;margin:0 0 9px}.input-wrap{height:52px;border:1px solid #e7e1f0;border-radius:13px;background:#fff;display:flex;align-items:center;padding:0 13px;margin-bottom:20px;transition:.25s;box-shadow:0 4px 14px #4f347a08}.input-wrap:focus-within{border-color:#9877c9;box-shadow:0 0 0 4px #8b65c51a}.input-icon{color:#987ebc;font-size:17px;margin-right:10px}.input-wrap input{border:0;outline:0;flex:1;min-width:0;color:var(--ink);font-size:13px;background:transparent}.input-wrap input::placeholder{color:#b2acbf}.show-password{border:0;background:none;color:#8060af;font-size:11px;font-weight:700;padding:6px}.login-options{display:flex;justify-content:space-between;align-items:center;margin:-3px 0 21px;font-size:11px;color:var(--muted)}.remember-label{display:flex;align-items:center;gap:7px}.remember-label input{accent-color:var(--purple)}.secure-label{color:#886ab7;font-weight:700}.primary-button{border:0;border-radius:13px;background:linear-gradient(105deg,#6845a6,#8360bd);color:#fff;font-size:13px;font-weight:700;min-height:50px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 10px 22px #6744a52b;transition:transform .25s,box-shadow .25s,filter .25s}.primary-button:hover{transform:translateY(-2px);box-shadow:0 14px 28px #6744a541;filter:saturate(1.12)}.login-submit{width:100%}.login-submit b{font-size:20px;font-weight:400}.demo-button{margin-top:12px;min-height:46px;border:1px solid #e6dff0;background:#fff;color:#70519f;border-radius:13px;font-size:12px;font-weight:700;transition:.2s}.demo-button:hover{background:#f6f1fd;border-color:#cbb8e7}.form-message{min-height:17px;font-size:11px;margin:9px 0 0;color:#a44a68}.preview-note{display:flex;gap:10px;padding:13px 14px;border-radius:13px;background:#f1edf8;margin-top:20px;color:#777087}.preview-note>span{font-size:17px;color:#8c6ab9}.preview-note p{font-size:10px;line-height:1.6;margin:0}.preview-note strong{color:#514266}.login-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:25px;font-size:10px;color:#928ba0}.back-link{text-decoration:none;color:#7556a5;font-weight:700}.mobile-brand{display:none}
+/* Dashboard shell */
+.dashboard-layout{min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1800px;margin:0 auto}.sidebar{background:linear-gradient(180deg,#30204e 0%,#3b285d 60%,#2c1e47 100%);color:#fff;min-height:100vh;padding:26px 17px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:10;box-shadow:10px 0 35px #27183a13}.sidebar-brand{display:flex;align-items:center;gap:11px;padding:0 9px 25px;border-bottom:1px solid #ffffff16}.brand-mark-small{width:39px;height:39px;border-radius:13px;font-size:17px}.sidebar-brand>div:last-of-type{display:flex;flex-direction:column;gap:3px}.sidebar-brand strong{font:800 11px Manrope,sans-serif;letter-spacing:1px}.sidebar-brand span{font-size:8px;letter-spacing:1.8px;color:#c6b7dc}.sidebar-close{display:none;margin-left:auto;background:none;border:0;color:white;font-size:24px}.profile-mini{display:flex;align-items:center;gap:10px;padding:22px 7px 23px}.avatar{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#f0dcff,#bda0e8);color:#503477;font-weight:800;font-size:13px;flex-shrink:0}.avatar-large{width:39px;height:39px;border-radius:14px}.profile-mini>div:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}.profile-mini strong{font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:145px}.profile-mini span:not(.online-indicator){font-size:9px;color:#c5b8d8}.online-indicator{width:7px;height:7px;border-radius:100%;background:#7ee0ae;margin-left:auto;box-shadow:0 0 0 4px #7ee0ae21}.nav-caption{font-size:8px;letter-spacing:1.8px;color:#a99abf;font-weight:800;padding:0 10px;margin:3px 0 10px}.nav-caption-spaced{margin-top:24px}.side-nav{display:grid;gap:5px}.nav-link{width:100%;border:0;background:transparent;color:#d0c6df;border-radius:11px;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 10px;font-size:11px;transition:.22s;position:relative}.nav-link:hover{background:#ffffff10;color:#fff;transform:translateX(2px)}.nav-link.active{background:linear-gradient(100deg,#8060b7,#69479f);color:white;box-shadow:0 8px 20px #17102b36}.nav-ico{width:18px;text-align:center;font-size:17px;color:#c6b5e4}.nav-link.active .nav-ico{color:#fff}.nav-count{margin-left:auto;border-radius:20px;padding:3px 7px;background:#ffffff1c;font-size:9px}.notification-dot{width:6px;height:6px;border-radius:50%;background:#f6a7c3;margin-left:auto}.sidebar-bottom{margin-top:auto;padding-top:24px}.support-card{background:linear-gradient(145deg,#574077,#49336c);border:1px solid #ffffff15;border-radius:15px;padding:15px 13px;margin:0 3px 15px;position:relative;overflow:hidden}.support-spark{position:absolute;right:13px;top:8px;color:#d5b6ff;font-size:25px;opacity:.7}.support-card strong{font-size:11px}.support-card p{font-size:9px;line-height:1.6;color:#c9bdd9;margin:7px 0 12px}.support-card button{padding:0;border:0;background:none;color:#e9ddff;font-size:10px;font-weight:700}.support-card button span{padding-left:7px}.logout-button{width:100%;border:0;border-top:1px solid #ffffff18;background:none;color:#d9cde9;text-align:left;padding:17px 11px 4px;font-size:11px}.logout-button span{font-size:18px;margin-right:9px;vertical-align:-2px}.logout-button:hover{color:white}.main-area{min-width:0}.topbar{height:80px;padding:0 clamp(22px,4vw,54px);display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #eeeaf4;position:sticky;top:0;z-index:8}.topbar-left{display:flex;align-items:center;gap:13px}.breadcrumb{font-size:10px;color:#9b94a9;margin:0 0 5px}.breadcrumb span{padding:0 8px;color:#c5bdcf}.breadcrumb strong{color:#514265}.topbar-subtitle{font-size:11px;color:#8b8498;margin:0}.topbar-actions{display:flex;align-items:center;gap:20px}.date-chip{display:flex;gap:8px;align-items:center;color:#80788e;font-size:10px;padding:9px 12px;background:#f8f6fb;border:1px solid #eeeaf4;border-radius:30px}.date-chip span:first-child{font-size:14px;color:#8c6cb7}.icon-button{width:36px;height:36px;border-radius:12px;border:1px solid #eeeaf4;background:#fff;color:#786a8d;font-size:17px;display:grid;place-items:center;position:relative;transition:.2s}.icon-button:hover{background:#f6f1fc;border-color:#dfd2f0}.notification-button i{position:absolute;right:7px;top:7px;width:6px;height:6px;background:#e58aaa;border:1px solid white;border-radius:50%}.topbar-user{display:flex;align-items:center;gap:9px}.topbar-user>div:last-child{display:flex;flex-direction:column;gap:3px}.topbar-user strong{font-size:10px}.topbar-user span{font-size:9px;color:#9a93a5}.menu-toggle{display:none;border:0;background:#f1ecf8;color:#6c4ca1;border-radius:10px;width:36px;height:36px}.content-wrap{max-width:1500px;margin:auto;padding:31px clamp(22px,4vw,54px) 22px}.page-section{animation:pageIn .45s ease both}.welcome-banner{min-height:260px;background:linear-gradient(110deg,#eee7fa 0%,#f3effb 53%,#e3e9fb 100%);border-radius:23px;padding:31px 35px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate}.welcome-text{max-width:520px;position:relative;z-index:2}.pill-purple{background:#fff;color:#8060b0;border:1px solid #e3d8f2}.welcome-text h1{font:800 clamp(25px,3vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-1.3px;margin:17px 0 10px;color:#35264e}.welcome-text h1 span:first-child{color:#7954b0}.wave{display:inline-block;color:#ce9ac3;font-size:24px;animation:sparkle 2.7s ease-in-out infinite}.welcome-text>p{font-size:12px;color:#777087;line-height:1.7;margin:0;max-width:430px}.welcome-actions{display:flex;align-items:center;gap:16px;margin-top:23px}.compact{min-height:41px;padding:0 15px;font-size:11px;gap:12px}.welcome-caption{font-size:9px;color:#9b91ad}.welcome-art{width:39%;max-width:420px;align-self:stretch;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}.welcome-art img{display:block;max-width:100%;max-height:245px;object-fit:contain;border-radius:17px;mix-blend-mode:multiply;filter:drop-shadow(0 12px 20px #4b367a18);animation:floatIn 1s .1s ease both}.banner-orb{position:absolute;border-radius:50%;z-index:-1}.orb-a{width:210px;height:210px;background:#d8c8f1;right:25%;top:-130px;opacity:.55}.orb-b{width:120px;height:120px;background:#c9dcf8;right:4%;bottom:-65px;opacity:.65}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:32px 1px 15px}.section-heading h2{font:800 20px Manrope,sans-serif;letter-spacing:-.5px;margin:0}.section-heading .eyebrow{margin-bottom:6px}.updated-label{font-size:9px;color:#91889f;display:flex;align-items:center;gap:7px}.updated-label i{width:6px;height:6px;border-radius:50%;background:#7ac8a0}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat-card{background:white;border:1px solid #eeeaf4;border-radius:17px;padding:17px 16px;min-height:112px;display:flex;align-items:flex-start;gap:12px;position:relative;overflow:hidden;box-shadow:0 7px 22px #4b367a06;transition:transform .25s,box-shadow .25s}.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.stat-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex-shrink:0}.icon-violet{background:#f0eafa;color:#8a63bd}.icon-blue{background:#e9f1ff;color:#608ed6}.icon-pink{background:#fcebf3;color:#d17aa2}.icon-gold{background:#fff4df;color:#cb9a46}.stat-card>div:nth-child(2){display:flex;flex-direction:column;gap:3px;position:relative;z-index:1}.stat-card span{font-size:9px;color:#8e879c}.stat-card strong{font:800 24px Manrope,sans-serif;color:#392b50}.stat-card small{font-size:8px;color:#aaa3b3}.stat-decoration{position:absolute;right:11px;bottom:4px;font-size:38px;color:#f2eef8}.section-heading-gap{margin-top:36px}.section-subtitle{font-size:10px;color:#9991a4;margin:5px 0 0}.text-button{border:0;background:none;color:#7955ad;font-size:10px;font-weight:800;padding:7px 0}.text-button:hover{color:#4b2d78}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick-card{min-height:140px;text-align:left;padding:17px;background:#fff;border:1px solid #eeeaf4;border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;position:relative;transition:.25s;box-shadow:0 7px 22px #4b367a06}.quick-card:hover{transform:translateY(-4px);border-color:#d9c9eb;box-shadow:var(--shadow)}.quick-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:17px;margin-bottom:15px}.quick-violet{background:#f0eafa;color:#8a63bd}.quick-blue{background:#e9f1ff;color:#608ed6}.quick-pink{background:#fcebf3;color:#d17aa2}.quick-gold{background:#fff4df;color:#cb9a46}.quick-card strong{font-size:11px;color:#423550}.quick-card small{font-size:9px;color:#9991a4;margin-top:6px}.quick-arrow{position:absolute;right:15px;top:17px;color:#a995c5;font-size:14px}.lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:17px}.panel{background:#fff;border:1px solid #eeeaf4;border-radius:18px;padding:19px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panel-heading .eyebrow{font-size:8px;margin-bottom:5px}.panel-heading h3{font:800 15px Manrope,sans-serif;margin:0}.subtle-button{width:30px;height:30px}.recent-list{display:grid}.recent-item{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #f1eef5}.recent-item:first-child{border-top:0}.recent-resource-icon{width:34px;height:34px;border-radius:11px;background:#f1ebfa;color:#835fb3;display:grid;place-items:center;flex-shrink:0}.recent-item div:nth-child(2){min-width:0;flex:1}.recent-item strong{display:block;font-size:10px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.recent-item small{display:block;margin-top:4px;font-size:8px;color:#a39bad}.recent-item button{border:0;background:none;color:#886ab3;font-size:17px}.announcement-mark{font-size:24px;color:#c2a2db}.announcement-item{padding:13px;border-radius:13px;background:#f8f5fc;margin:5px 0 12px}.announcement-date{font-size:8px;font-weight:800;letter-spacing:1px;color:#9a80bd}.announcement-item strong{display:block;font-size:11px;margin:7px 0}.announcement-item p{font-size:9px;line-height:1.6;color:#898197;margin:0}.dashboard-footer{display:flex;justify-content:space-between;gap:10px;padding:23px 2px 5px;margin-top:22px;border-top:1px solid #ebe6f1;color:#aaa3b2;font-size:9px}.dashboard-footer b{padding:0 5px;color:#c8b7df}
+/* Library and resource cards */
+.page-title-row{display:flex;justify-content:space-between;align-items:center;margin:7px 1px 25px}.page-title-row .eyebrow{margin-bottom:7px}.page-title-row h1{font:800 29px Manrope,sans-serif;letter-spacing:-1px;margin:0}.page-title-row p:last-child{font-size:11px;color:#8d8599;margin:8px 0 0}.page-title-icon{width:55px;height:55px;border-radius:18px;display:grid;place-items:center;background:#eee7f8;color:#8761b6;font-size:24px}.library-toolbar{display:flex;gap:11px;align-items:center}.search-box{flex:1;min-width:180px;height:47px;background:#fff;border:1px solid #ece7f2;border-radius:13px;display:flex;align-items:center;padding:0 13px;gap:10px}.search-box>span{font-size:21px;color:#9075b7}.search-box input{border:0;outline:0;min-width:0;flex:1;font-size:11px;color:var(--ink)}.search-box input::placeholder{color:#b4adbd}.search-box kbd{border:1px solid #eee9f3;border-radius:5px;padding:3px 5px;font-size:8px;color:#9e96aa}.library-toolbar select{height:47px;border:1px solid #ece7f2;border-radius:13px;padding:0 28px 0 12px;background:#fff;color:#786f87;font-size:10px;outline:0;max-width:160px}.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0 18px}.filter-chip{padding:8px 13px;border:1px solid #eae4f1;border-radius:30px;background:white;color:#827991;font-size:9px;font-weight:700;transition:.2s}.filter-chip:hover,.filter-chip.active{background:#6c4ba6;border-color:#6c4ba6;color:white;box-shadow:0 5px 13px #6c4ba626}.results-line{display:flex;justify-content:space-between;font-size:9px;color:#a098ad;margin:0 2px 12px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.resource-card{background:#fff;border:1px solid #eeeaf4;border-radius:17px;padding:17px;min-width:0;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;animation:riseIn .45s ease both}.resource-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#ddcfed}.resource-card-top{display:flex;justify-content:space-between;align-items:center}.resource-card-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:#f0eafa;color:#8760b9}.resource-card-icon.blue{background:#eaf1ff;color:#638bd1}.resource-card-icon.pink{background:#fcecf3;color:#ce7b9e}.resource-card-icon.gold{background:#fff4e1;color:#c49443}.favorite-button{border:0;background:#faf8fc;width:29px;height:29px;border-radius:9px;color:#a49aae;font-size:16px}.favorite-button.saved{color:#c76c9b;background:#fcebf3}.resource-card h3{font:800 13px Manrope,sans-serif;margin:15px 0 7px;line-height:1.4}.resource-card>p{font-size:9px;color:#8d859a;line-height:1.65;min-height:44px;margin:0 0 13px}.resource-tags{display:flex;gap:5px;flex-wrap:wrap}.resource-tag{font-size:8px;color:#8067a6;background:#f4f0fa;border-radius:20px;padding:5px 8px}.resource-card-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0edf4;margin-top:14px;padding-top:12px}.resource-card-footer span{font-size:8px;color:#a29aaa}.resource-card-footer button{border:0;background:none;color:#7653a8;font-weight:800;font-size:9px}.empty-state{text-align:center;padding:60px 20px;background:white;border:1px dashed #ddd2ea;border-radius:18px}.empty-state>div{font-size:34px;color:#a48ac5}.empty-state h3{font:800 17px Manrope,sans-serif;margin:10px 0 5px}.empty-state p{font-size:10px;color:#928a9f}.secondary-button{min-height:38px;padding:0 14px;background:#f6f2fb;color:#7655a5;border:1px solid #e8dff2;border-radius:10px;font-size:10px;font-weight:800}.secondary-button:hover{background:#eee7f8}.simple-page-panel{background:linear-gradient(120deg,#f1ebfa,#edf2ff);border:1px solid #e9e0f4;border-radius:18px;padding:24px;display:flex;align-items:center;gap:15px;margin-bottom:18px}.simple-page-symbol{width:44px;height:44px;flex-shrink:0;border-radius:14px;background:#fff;color:#8a64b8;display:grid;place-items:center;font-size:20px}.simple-page-panel h2{font:800 14px Manrope,sans-serif;margin:0 0 5px}.simple-page-panel p{font-size:9px;color:#8d859a;margin:0}.simple-page-panel .primary-button{margin-left:auto;white-space:nowrap}.simple-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.notice-card{background:white;border:1px solid #eeeaf4;border-radius:17px;padding:22px;margin-bottom:14px;max-width:850px;box-shadow:0 7px 22px #4b367a06}.notice-tag{display:inline-block;background:#f1eafa;color:#805dae;border-radius:20px;padding:6px 9px;font-size:8px;font-weight:800;letter-spacing:.8px}.notice-tag-blue{background:#eaf1ff;color:#5c82c1}.notice-date{font-size:8px;letter-spacing:1px;color:#a39bad;margin:14px 0 7px}.notice-card h2{font:800 16px Manrope,sans-serif;margin:0 0 8px}.notice-card>p:last-child{font-size:10px;line-height:1.7;color:#827a90;margin:0}.notice-card code{color:#7050a0;background:#f5f1fa;padding:2px 4px;border-radius:4px}
+/* Modal and toast */
+.modal-backdrop{position:fixed;inset:0;background:#24173585;backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;z-index:40;animation:fadeIn .2s ease}.resource-modal{position:relative;width:min(100%,470px);background:white;border-radius:22px;padding:27px;box-shadow:0 24px 80px #1d102b45;animation:riseIn .3s ease}.modal-close{position:absolute;right:17px;top:15px;width:31px;height:31px;border:0;border-radius:10px;background:#f5f1fa;color:#79648e;font-size:20px}.modal-icon{width:45px;height:45px;border-radius:14px;background:#f0eafa;color:#845eb6;display:grid;place-items:center;font-size:20px;margin-bottom:17px}.resource-modal .eyebrow{margin-bottom:7px}.resource-modal h2{font:800 21px Manrope,sans-serif;margin:0 0 9px}.modal-description{font-size:11px;line-height:1.7;color:#837b90}.modal-meta{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0}.modal-meta span{font-size:9px;border-radius:20px;padding:7px 10px;background:#f5f1fa;color:#7a62a1}.modal-actions{display:flex;gap:9px;align-items:center}.modal-actions .primary-button{min-height:41px;font-size:10px}.modal-link-note{font-size:9px;color:#a09aaa;line-height:1.6;margin:13px 0 0}.toast{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#302047;color:#fff;border-radius:13px;box-shadow:0 12px 35px #2617383b;opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s}.toast.show{opacity:1;transform:translateY(0)}.toast>span{width:20px;height:20px;border-radius:50%;background:#8cd5ad;color:#244b39;display:grid;place-items:center;font-size:11px}.toast p{margin:0;font-size:10px}
+/* Motion */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes floatIn{0%{opacity:0;transform:translateY(20px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes sparkle{0%,100%{transform:rotate(0) scale(1);opacity:.75}50%{transform:rotate(12deg) scale(1.18);opacity:1}}
+@media(max-width:1100px){.dashboard-layout{grid-template-columns:235px minmax(0,1fr)}.stats-grid,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-grid,.simple-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-art{width:34%}.welcome-banner{padding:27px}.login-page{grid-template-columns:1fr 1fr}.login-intro{padding:30px}.intro-copy h2{font-size:42px}}
+@media(max-width:760px){.login-page{display:block;padding:0;min-height:100vh}.login-intro{display:none}.login-side{min-height:100vh;padding:28px 20px;background:radial-gradient(circle at 90% 5%,#e6dcf7 0,transparent 35%),#f8f6fc}.mobile-brand{display:flex;align-items:center;gap:10px;font:800 12px Manrope,sans-serif;margin-bottom:42px;color:#4a346c}.mobile-brand .brand-mark{width:39px;height:39px;font-size:16px}.login-card{max-width:420px}.dashboard-layout{display:block}.sidebar{position:fixed;left:0;top:0;bottom:0;width:270px;height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .3s ease;z-index:30}.sidebar.open{transform:translateX(0)}.sidebar-close{display:block}.sidebar-scrim{position:fixed;inset:0;background:#24173572;z-index:25;opacity:0;pointer-events:none;transition:.25s}.sidebar-scrim.show{opacity:1;pointer-events:auto}.topbar{height:70px;padding:0 17px}.menu-toggle{display:block}.topbar-subtitle,.date-chip,.topbar-user>div:last-child{display:none}.topbar-actions{gap:11px}.content-wrap{padding:20px 16px}.welcome-banner{padding:23px;min-height:245px}.welcome-art{position:absolute;right:-12px;bottom:0;width:46%;height:58%;opacity:.42}.welcome-art img{max-height:100%;mix-blend-mode:multiply}.welcome-text{max-width:75%}.welcome-text h1{font-size:27px}.welcome-text>p{font-size:10px}.welcome-caption{display:none}.stats-grid{gap:9px}.stat-card{padding:13px 11px;min-height:96px;gap:8px}.stat-icon{width:31px;height:31px;font-size:14px}.stat-card span{font-size:8px}.stat-card strong{font-size:21px}.stat-card small{font-size:7px}.quick-grid{gap:9px}.quick-card{padding:13px;min-height:130px}.lower-grid{grid-template-columns:1fr}.resource-grid,.simple-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-card{padding:13px}.resource-card h3{font-size:11px}.resource-card>p{font-size:8px}.resource-card-icon{width:34px;height:34px}.library-toolbar{flex-wrap:wrap}.search-box{flex-basis:100%}.library-toolbar select{flex:1;max-width:none}.page-title-row h1{font-size:25px}.dashboard-footer{font-size:8px}.simple-page-panel{align-items:flex-start;flex-wrap:wrap}.simple-page-panel .primary-button{margin-left:0}.announcement-panel{min-height:210px}}
+@media(max-width:430px){.welcome-banner{min-height:260px}.welcome-text{max-width:100%}.welcome-art{width:48%;opacity:.2}.welcome-text h1{font-size:25px}.welcome-actions{margin-top:17px}.section-heading h2{font-size:17px}.resource-grid,.simple-resource-grid{grid-template-columns:1fr}.resource-card>p{min-height:0}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar-actions{gap:8px}.page-title-icon{width:43px;height:43px}.dashboard-footer{flex-direction:column}.modal-actions{flex-wrap:wrap}.modal-actions .primary-button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <!-- LOGIN VIEW: shown first when this page is opened -->
+  <main id="loginView" class="login-page">
+    <section class="login-intro">
+      <div class="intro-topline">
+        <div class="brand-mark">GS</div>
+        <div>
+          <p class="eyebrow">DIGITAL EDUCATION PORTAL</p>
+          <h1>GS Institute <span>of Education</span></h1>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <span class="pill pill-light"><span class="status-dot"></span> TEACHER PORTAL</span>
+        <h2>Welcome to your<br /><em>teaching workspace.</em></h2>
+        <p>Access teaching resources, lesson plans, curriculum materials and professional learning resources from one organised place.</p>
+      </div>
+      <div class="teacher-illustration-wrap">
+        <img src="assets/teacher-dashboard-illustration.png" alt="Teacher using an education dashboard" class="teacher-illustration" />
+      </div>
+      <div class="intro-footer">
+        <span>Learn · Teach · Inspire</span>
+        <span>GSIE © <span class="year-now"></span></span>
+      </div>
+    </section>
+
+    <section class="login-side">
+      <div class="login-card">
+        <div class="mobile-brand"><div class="brand-mark">GS</div><span>GS Institute of Education</span></div>
+        <div class="login-heading">
+          <div class="login-icon">✦</div>
+          <p class="eyebrow">TEACHER ACCESS</p>
+          <h2>Sign in to continue</h2>
+          <p class="muted">Enter your teacher details to preview the portal.</p>
+        </div>
+
+        <form id="teacherLoginForm" class="login-form" novalidate>
+          <label for="teacherEmail">Teacher email / ID</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">✉</span>
+            <input id="teacherEmail" name="teacherEmail" type="text" autocomplete="username" placeholder="teacher@gsinstitute.edu" required />
+          </div>
+          <label for="teacherPassword">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">▣</span>
+            <input id="teacherPassword" name="teacherPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button class="show-password" id="togglePassword" type="button" aria-label="Show password">Show</button>
+          </div>
+          <div class="login-options">
+            <label class="remember-label"><input id="rememberDemo" type="checkbox" /> <span>Keep this preview open</span></label>
+            <span class="secure-label">Preview mode</span>
+          </div>
+          <button class="primary-button login-submit" type="submit"><span>Open Teacher Dashboard</span><b aria-hidden="true">→</b></button>
+          <button class="demo-button" id="demoLoginButton" type="button">Explore with demo access</button>
+          <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="preview-note"><span>ⓘ</span><p><strong>Prototype notice:</strong> This GitHub Pages preview does not verify real accounts or protect private files. Connect a secure authentication service before using actual teacher accounts or confidential resources.</p></div>
+        <div class="login-bottom"><a href="index.html" class="back-link">← Back to main portal</a><span>Need help? Contact GSIE support.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD VIEW: revealed after demo sign-in -->
+  <div id="dashboardView" class="dashboard-layout is-hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark brand-mark-small">GS</div>
+        <div><strong>GS INSTITUTE</strong><span>OF EDUCATION</span></div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">×</button>
+      </div>
+
+      <div class="profile-mini">
+        <div class="avatar avatar-large" id="sidebarAvatar">T</div>
+        <div><strong id="sidebarTeacherName">Teacher</strong><span>Teacher Account</span></div>
+        <span class="online-indicator" title="Demo session"></span>
+      </div>
+
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Teacher navigation">
+        <button class="nav-link active" data-page="overview" type="button"><span class="nav-ico">⌂</span><span>Overview</span></button>
+        <button class="nav-link" data-page="library" type="button"><span class="nav-ico">▤</span><span>Resource Library</span><span class="nav-count">08</span></button>
+        <button class="nav-link" data-page="guides" type="button"><span class="nav-ico">▧</span><span>Teacher Guides</span></button>
+        <button class="nav-link" data-page="lessons" type="button"><span class="nav-ico">✎</span><span>Lesson Plans</span></button>
+        <button class="nav-link" data-page="curriculum" type="button"><span class="nav-ico">▦</span><span>Curriculum Materials</span></button>
+        <button class="nav-link" data-page="assessment" type="button"><span class="nav-ico">✓</span><span>Assessment Tools</span></button>
+      </nav>
+
+      <p class="nav-caption nav-caption-spaced">MORE</p>
+      <nav class="side-nav" aria-label="More teacher tools">
+        <button class="nav-link" data-page="development" type="button"><span class="nav-ico">✧</span><span>Professional Learning</span></button>
+        <button class="nav-link" data-page="announcements" type="button"><span class="nav-ico">♧</span><span>Announcements</span><span class="notification-dot"></span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="support-card"><div class="support-spark">✦</div><strong>Need a hand?</strong><p>Visit the GSIE support centre for portal guidance.</p><button id="supportButton" type="button">Get support <span>→</span></button></div>
+        <button id="logoutButton" class="logout-button" type="button"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation">☰</button>
+          <div><p class="breadcrumb">GSIE <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></p><p class="topbar-subtitle">Your teaching space, organised.</p></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="date-chip"><span>◷</span><span id="currentDate">Today</span></div>
+          <button class="icon-button notification-button" id="notificationButton" type="button" aria-label="Notifications">♧<i></i></button>
+          <div class="topbar-user"><div class="avatar" id="topAvatar">T</div><div><strong id="topTeacherName">Teacher</strong><span>Teacher</span></div></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="overviewPage" class="page-section">
+          <div class="welcome-banner reveal">
+            <div class="welcome-text"><span class="pill pill-purple">TEACHER WORKSPACE</span><h1>Good day, <span id="welcomeTeacherName">Teacher</span> <span class="wave">✦</span></h1><p>Everything you need to plan, teach and support learning — all in one place.</p><div class="welcome-actions"><button class="primary-button compact" data-goto="library" type="button">Explore resources <span>→</span></button><span class="welcome-caption">Learn · Teach · Inspire</span></div></div>
+            <div class="welcome-art"><img src="assets/teacher-dashboard-illustration.png" alt="Teacher working with a digital education dashboard" /></div>
+            <div class="banner-orb orb-a"></div><div class="banner-orb orb-b"></div>
+          </div>
+
+          <div class="section-heading reveal"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>At a glance</h2></div><span class="updated-label"><i></i> Demo data</span></div>
+          <div class="stats-grid">
+            <article class="stat-card reveal"><div class="stat-icon icon-violet">▤</div><div><span>Resource collections</span><strong>08</strong><small>Ready to explore</small></div><div class="stat-decoration">✧</div></article>
+            <article class="stat-card reveal"><div class="stat-icon icon-blue">✎</div><div><span>Lesson planning</span><strong>04</strong><small>Planning templates</small></div><div class="stat-decoration">✧</div></article>
+            <article class="stat-card reveal"><div class="stat-icon icon-pink">✓</div><div><span>Assessment tools</span><strong>06</strong><small>Teacher toolkits</small></div><div class="stat-decoration">✧</div></article>
+            <article class="stat-card reveal"><div class="stat-icon icon-gold">♧</div><div><span>New announcements</span><strong>02</strong><small>Latest updates</small></div><div class="stat-decoration">✧</div></article>
+          </div>
+
+          <div class="section-heading reveal section-heading-gap"><div><p class="eyebrow">QUICK ACCESS</p><h2>Explore teaching resources</h2><p class="section-subtitle">Choose a collection to get started.</p></div><button class="text-button" data-goto="library" type="button">View all resources →</button></div>
+          <div class="quick-grid">
+            <button class="quick-card reveal" data-goto="guides" type="button"><span class="quick-icon quick-violet">▧</span><strong>Teacher Guides</strong><small>Guidance and reference materials</small><span class="quick-arrow">↗</span></button>
+            <button class="quick-card reveal" data-goto="lessons" type="button"><span class="quick-icon quick-blue">✎</span><strong>Lesson Plans</strong><small>Plan engaging classroom lessons</small><span class="quick-arrow">↗</span></button>
+            <button class="quick-card reveal" data-goto="curriculum" type="button"><span class="quick-icon quick-pink">▦</span><strong>Curriculum Materials</strong><small>Curriculum-aligned resources</small><span class="quick-arrow">↗</span></button>
+            <button class="quick-card reveal" data-goto="assessment" type="button"><span class="quick-icon quick-gold">✓</span><strong>Assessment Tools</strong><small>Checklists and evaluation tools</small><span class="quick-arrow">↗</span></button>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel reveal"><div class="panel-heading"><div><p class="eyebrow">RECENTLY ADDED</p><h3>Latest resources</h3></div><button class="icon-button subtle-button" data-goto="library" type="button" aria-label="View all resources">→</button></div><div id="recentResources" class="recent-list"></div></section>
+            <section class="panel announcement-panel reveal"><div class="panel-heading"><div><p class="eyebrow">STAY UPDATED</p><h3>Announcements</h3></div><span class="announcement-mark">✦</span></div><div class="announcement-item"><span class="announcement-date">GSIE PORTAL</span><strong>Welcome to the Teacher Portal</strong><p>This is a demonstration workspace. Official updates will appear here when connected.</p></div><button class="text-button" data-goto="announcements" type="button">See announcements →</button></section>
+          </div>
+        </section>
+
+        <section id="libraryPage" class="page-section is-hidden">
+          <div class="page-title-row reveal"><div><p class="eyebrow">TEACHING & LEARNING</p><h1>Resource Library</h1><p>Browse and find useful teaching resources for your work.</p></div><div class="page-title-icon">▤</div></div>
+          <div class="library-toolbar reveal"><div class="search-box"><span>⌕</span><input id="resourceSearch" type="search" placeholder="Search resources, subjects or grades..." aria-label="Search resources" /><kbd>⌘ K</kbd></div><select id="mediumFilter" aria-label="Filter by medium"><option value="all">All mediums</option><option value="Sinhala">Sinhala</option><option value="Tamil">Tamil</option><option value="English">English</option><option value="Multilingual">Multilingual</option></select><select id="gradeFilter" aria-label="Filter by grade"><option value="all">All grades</option><option value="Primary">Primary</option><option value="Grade 6–9">Grade 6–9</option><option value="Grade 10–11">Grade 10–11</option><option value="Advanced Level">Advanced Level</option><option value="All grades">All grades</option></select></div>
+          <div id="categoryFilters" class="filter-row reveal"></div>
+          <div class="results-line"><span id="resultsCount">Showing resources</span><span>GSIE Teacher Library</span></div>
+          <div id="resourceGrid" class="resource-grid"></div>
+          <div id="emptyState" class="empty-state is-hidden"><div>⌕</div><h3>No resources found</h3><p>Try another search word or clear your filters.</p><button id="clearFilters" class="secondary-button" type="button">Clear filters</button></div>
+        </section>
+
+        <section id="announcementsPage" class="page-section is-hidden">
+          <div class="page-title-row reveal"><div><p class="eyebrow">GSIE UPDATES</p><h1>Announcements</h1><p>Notices and updates for teachers.</p></div><div class="page-title-icon">♧</div></div>
+          <div class="notice-card reveal"><span class="notice-tag">WELCOME</span><p class="notice-date">TEACHER PORTAL · DEMO</p><h2>Welcome to GS Institute of Education</h2><p>This is the announcements area for official academic updates, teacher notices, workshops and resource releases. Connect the portal to your approved content system to publish real notices.</p></div>
+          <div class="notice-card reveal"><span class="notice-tag notice-tag-blue">PORTAL NOTE</span><p class="notice-date">SYSTEM INFORMATION</p><h2>Resource links are sample entries</h2><p>Replace the sample resource records in <code>teacher-dashboard.js</code> with verified GSIE resource titles and URLs before publishing.</p></div>
+        </section>
+
+        <section id="simplePage" class="page-section is-hidden">
+          <div class="page-title-row reveal"><div><p class="eyebrow">GSIE TEACHER WORKSPACE</p><h1 id="simplePageTitle">Teacher Resources</h1><p id="simplePageDescription">Explore the selected resource collection.</p></div><div class="page-title-icon" id="simplePageIcon">✦</div></div>
+          <div class="simple-page-panel reveal"><div class="simple-page-symbol" id="simplePageSymbol">✦</div><h2 id="simplePageHeading">Your resources are here</h2><p id="simplePageText">Select a resource below to view its details.</p><button class="primary-button compact" data-goto="library" type="button">Browse resource library →</button></div>
+          <div id="simplePageResources" class="resource-grid simple-resource-grid"></div>
+        </section>
+
+        <footer class="dashboard-footer"><span>© <span class="year-now"></span> GS Institute of Education</span><span>Teacher Portal <b>·</b> Digital Education Workspace</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- RESOURCE DETAILS MODAL -->
+  <div class="modal-backdrop is-hidden" id="resourceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="resource-modal"><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button><div class="modal-icon" id="modalIcon">▤</div><p class="eyebrow" id="modalCategory">RESOURCE DETAILS</p><h2 id="modalTitle">Resource title</h2><p id="modalDescription" class="modal-description"></p><div class="modal-meta" id="modalMeta"></div><div class="modal-actions"><button id="modalOpenResource" class="primary-button" type="button">Open resource <span>↗</span></button><button id="modalFavorite" class="secondary-button" type="button">☆ Save</button></div><p class="modal-link-note" id="modalLinkNote"></p></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span>✓</span><p id="toastText">Done</p></div>
+  <script>
+/*
+ * GS Institute of Education — Teacher Dashboard
+ * Front-end demonstration only.
+ * Do not use this demo gate to protect real student/teacher information.
+ * Connect a trusted authentication + database service for production use.
+ */
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const elements = {
+    loginView: $('#loginView'),
+    dashboardView: $('#dashboardView'),
+    loginForm: $('#teacherLoginForm'),
+    email: $('#teacherEmail'),
+    password: $('#teacherPassword'),
+    loginMessage: $('#loginMessage'),
+    demoLoginButton: $('#demoLoginButton'),
+    togglePassword: $('#togglePassword'),
+    logoutButton: $('#logoutButton'),
+    resourceSearch: $('#resourceSearch'),
+    mediumFilter: $('#mediumFilter'),
+    gradeFilter: $('#gradeFilter'),
+    categoryFilters: $('#categoryFilters'),
+    resourceGrid: $('#resourceGrid'),
+    emptyState: $('#emptyState'),
+    resultsCount: $('#resultsCount'),
+    recentResources: $('#recentResources'),
+    modal: $('#resourceModal'),
+    modalTitle: $('#modalTitle'),
+    modalCategory: $('#modalCategory'),
+    modalDescription: $('#modalDescription'),
+    modalMeta: $('#modalMeta'),
+    modalIcon: $('#modalIcon'),
+    modalOpenResource: $('#modalOpenResource'),
+    modalFavorite: $('#modalFavorite'),
+    modalLinkNote: $('#modalLinkNote'),
+    toast: $('#toast'),
+    toastText: $('#toastText'),
+    sidebar: $('#sidebar'),
+    sidebarScrim: $('#sidebarScrim'),
+  };
+
+  // Replace these sample records with approved GSIE resources and verified URLs.
+  // Leave url empty until the final resource destination is known.
+  const resources = [
+    {
+      id: 'tg-001', title: 'Teacher Guide Collection', category: 'Teacher Guides', icon: '▧', tone: 'violet',
+      description: 'A sample collection for teacher reference, subject guidance and classroom preparation.',
+      subject: 'Multiple subjects', grade: 'All grades', medium: 'Multilingual', type: 'Guide', updated: 'Sample collection', url: ''
+    },
+    {
+      id: 'lp-001', title: 'Daily Lesson Plan Template', category: 'Lesson Plans', icon: '✎', tone: 'blue',
+      description: 'A planning template for lesson objectives, learning activities, resources and reflection.',
+      subject: 'Teaching practice', grade: 'All grades', medium: 'English', type: 'Template', updated: 'Sample template', url: ''
+    },
+    {
+      id: 'cm-001', title: 'Curriculum Materials Hub', category: 'Curriculum Materials', icon: '▦', tone: 'pink',
+      description: 'A sample index for curriculum documents, subject outlines and learning competencies.',
+      subject: 'Multiple subjects', grade: 'All grades', medium: 'Multilingual', type: 'Reference', updated: 'Sample index', url: ''
+    },
+    {
+      id: 'as-001', title: 'Classroom Assessment Checklist', category: 'Assessment Tools', icon: '✓', tone: 'gold',
+      description: 'A demonstration checklist for recording learning evidence and planning feedback.',
+      subject: 'Assessment', grade: 'Primary', medium: 'Sinhala', type: 'Checklist', updated: 'Sample tool', url: ''
+    },
+    {
+      id: 'mb-001', title: 'Module Book Resource Index', category: 'Module Books', icon: '▤', tone: 'violet',
+      description: 'An organised index where approved module books can be listed by grade and medium.',
+      subject: 'Multiple subjects', grade: 'Grade 6–9', medium: 'Sinhala', type: 'Resource index', updated: 'Sample index', url: ''
+    },
+    {
+      id: 'pd-001', title: 'Professional Learning Resources', category: 'Professional Learning', icon: '✧', tone: 'blue',
+      description: 'A sample area for teacher development notes, workshop materials and learning links.',
+      subject: 'Professional development', grade: 'All grades', medium: 'English', type: 'Learning pack', updated: 'Sample collection', url: ''
+    },
+    {
+      id: 'as-002', title: 'Student Progress Record', category: 'Assessment Tools', icon: '✓', tone: 'pink',
+      description: 'A sample record format to help teachers organise progress observations.',
+      subject: 'Assessment', grade: 'Grade 10–11', medium: 'Tamil', type: 'Record template', updated: 'Sample template', url: ''
+    },
+    {
+      id: 'lp-002', title: 'Activity-Based Learning Planner', category: 'Lesson Plans', icon: '✎', tone: 'gold',
+      description: 'A sample planner for collaborative activities, group tasks and classroom reflection.',
+      subject: 'Teaching practice', grade: 'Grade 6–9', medium: 'English', type: 'Planner', updated: 'Sample planner', url: ''
+    }
+  ];
+
+  const categories = ['All resources', 'Teacher Guides', 'Lesson Plans', 'Curriculum Materials', 'Assessment Tools', 'Module Books', 'Professional Learning'];
+  const pageDetails = {
+    guides: {
+      title: 'Teacher Guides', description: 'Guides and reference material for lesson preparation.',
+      icon: '▧', category: 'Teacher Guides', heading: 'Teacher guidance and reference',
+      text: 'Browse the sample guide collection. Add your approved GSIE teacher-guide links in the resources array.'
+    },
+    lessons: {
+      title: 'Lesson Plans', description: 'Planning templates and classroom activity resources.',
+      icon: '✎', category: 'Lesson Plans', heading: 'Plan meaningful learning experiences',
+      text: 'Find lesson planning templates and activity ideas for your classroom.'
+    },
+    curriculum: {
+      title: 'Curriculum Materials', description: 'Curriculum-aligned reference materials and subject resources.',
+      icon: '▦', category: 'Curriculum Materials', heading: 'Curriculum resource collection',
+      text: 'Organise subject outlines, competencies, modules and curriculum documents here.'
+    },
+    assessment: {
+      title: 'Assessment Tools', description: 'Checklists, progress records and evaluation templates.',
+      icon: '✓', category: 'Assessment Tools', heading: 'Support learning through assessment',
+      text: 'Use this collection for sample assessment forms and teacher toolkits.'
+    },
+    development: {
+      title: 'Professional Learning', description: 'Teacher development and workshop resources.',
+      icon: '✧', category: 'Professional Learning', heading: 'Keep learning and growing',
+      text: 'Add professional development materials, workshop notes and approved learning links.'
+    }
+  };
+
+  let activePage = 'overview';
+  let activeCategory = 'All resources';
+  let openedResourceId = null;
+  let toastTimer = null;
+  const favorites = new Set();
+
+  function getDisplayName(value) {
+    const cleaned = String(value || '').trim();
+    if (!cleaned) return 'Teacher';
+    const beforeAt = cleaned.includes('@') ? cleaned.split('@')[0] : cleaned;
+    const normalised = beforeAt.replace(/[._-]+/g, ' ').replace(/\d+/g, '').trim();
+    if (!normalised) return 'Teacher';
+    return normalised.split(/\s+/).map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  }
+
+  function showToast(message) {
+    elements.toastText.textContent = message;
+    elements.toast.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => elements.toast.classList.remove('show'), 2600);
+  }
+
+  function setTeacherName(name) {
+    const displayName = name || 'Teacher';
+    ['#sidebarTeacherName', '#topTeacherName', '#welcomeTeacherName'].forEach(selector => {
+      const node = $(selector);
+      if (node) node.textContent = displayName;
+    });
+    const initial = displayName.charAt(0).toUpperCase();
+    ['#sidebarAvatar', '#topAvatar'].forEach(selector => {
+      const node = $(selector);
+      if (node) node.textContent = initial;
+    });
+  }
+
+  function openDemoSession(name) {
+    // Session is intentionally kept in memory only; credentials are not stored.
+    setTeacherName(name);
+    elements.loginView.classList.add('is-hidden');
+    elements.dashboardView.classList.remove('is-hidden');
+    document.body.classList.add('dashboard-active');
+    showPage('overview');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Demo teacher workspace opened');
+    observeReveals();
+  }
+
+  function signOut() {
+    elements.dashboardView.classList.add('is-hidden');
+    elements.loginView.classList.remove('is-hidden');
+    elements.loginForm.reset();
+    elements.loginMessage.textContent = '';
+    elements.password.type = 'password';
+    elements.togglePassword.textContent = 'Show';
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('You have left the demo session');
+  }
+
+  elements.loginForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const emailOrId = elements.email.value.trim();
+    const password = elements.password.value;
+    if (!emailOrId || !password) {
+      elements.loginMessage.textContent = 'Enter a sample teacher ID/email and password to preview the dashboard.';
+      return;
+    }
+    if (password.length < 4) {
+      elements.loginMessage.textContent = 'For this preview, enter at least 4 characters in the password field.';
+      return;
+    }
+    elements.loginMessage.textContent = '';
+    openDemoSession(getDisplayName(emailOrId));
+  });
+
+  elements.demoLoginButton.addEventListener('click', () => {
+    elements.email.value = 'demo.teacher@gsinstitute.edu';
+    elements.password.value = 'preview-only';
+    elements.loginMessage.textContent = '';
+    openDemoSession('Demo Teacher');
+  });
+
+  elements.togglePassword.addEventListener('click', () => {
+    const isPassword = elements.password.type === 'password';
+    elements.password.type = isPassword ? 'text' : 'password';
+    elements.togglePassword.textContent = isPassword ? 'Hide' : 'Show';
+    elements.togglePassword.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+  });
+
+  elements.logoutButton.addEventListener('click', signOut);
+
+  function showPage(page) {
+    activePage = page;
+    $$('.page-section').forEach(section => section.classList.add('is-hidden'));
+    $$('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.page === page));
+
+    const breadcrumb = $('#breadcrumbCurrent');
+    if (page === 'overview') {
+      $('#overviewPage').classList.remove('is-hidden');
+      breadcrumb.textContent = 'Overview';
+    } else if (page === 'library') {
+      $('#libraryPage').classList.remove('is-hidden');
+      breadcrumb.textContent = 'Resource Library';
+      renderResourceLibrary();
+    } else if (page === 'announcements') {
+      $('#announcementsPage').classList.remove('is-hidden');
+      breadcrumb.textContent = 'Announcements';
+    } else {
+      const details = pageDetails[page] || pageDetails.guides;
+      $('#simplePage').classList.remove('is-hidden');
+      $('#simplePageTitle').textContent = details.title;
+      $('#simplePageDescription').textContent = details.description;
+      $('#simplePageIcon').textContent = details.icon;
+      $('#simplePageSymbol').textContent = details.icon;
+      $('#simplePageHeading').textContent = details.heading;
+      $('#simplePageText').textContent = details.text;
+      breadcrumb.textContent = details.title;
+      renderSimplePageResources(details.category);
+    }
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    observeReveals();
+  }
+
+  $$('.nav-link').forEach(link => {
+    link.addEventListener('click', () => showPage(link.dataset.page));
+  });
+
+  $$('[data-goto]').forEach(button => {
+    button.addEventListener('click', () => showPage(button.dataset.goto));
+  });
+
+  function makeCategoryFilters() {
+    elements.categoryFilters.innerHTML = categories.map(category => {
+      const selected = category === activeCategory ? ' active' : '';
+      return `<button type="button" class="filter-chip${selected}" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>`;
+    }).join('');
+
+    $$('.filter-chip', elements.categoryFilters).forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
+        makeCategoryFilters();
+        renderResourceLibrary();
+      });
+    });
+  }
+
+  function getFilteredResources(categoryOverride = null) {
+    const query = (elements.resourceSearch?.value || '').trim().toLowerCase();
+    const medium = elements.mediumFilter?.value || 'all';
+    const grade = elements.gradeFilter?.value || 'all';
+    const category = categoryOverride || activeCategory;
+
+    return resources.filter(resource => {
+      const searchable = [resource.title, resource.description, resource.category, resource.subject, resource.grade, resource.medium, resource.type].join(' ').toLowerCase();
+      const matchesQuery = !query || searchable.includes(query);
+      const matchesCategory = category === 'All resources' || resource.category === category;
+      const matchesMedium = medium === 'all' || resource.medium === medium;
+      const matchesGrade = grade === 'all' || resource.grade === grade;
+      return matchesQuery && matchesCategory && matchesMedium && matchesGrade;
+    });
+  }
+
+  function resourceCard(resource, index = 0) {
+    const saved = favorites.has(resource.id);
+    return `
+      <article class="resource-card" style="animation-delay:${Math.min(index * 45, 240)}ms">
+        <div class="resource-card-top">
+          <span class="resource-card-icon ${escapeHTML(resource.tone || '')}">${escapeHTML(resource.icon || '▤')}</span>
+          <button class="favorite-button ${saved ? 'saved' : ''}" data-favorite="${escapeHTML(resource.id)}" type="button" aria-label="${saved ? 'Remove from saved' : 'Save resource'}">${saved ? '♥' : '♡'}</button>
+        </div>
+        <h3>${escapeHTML(resource.title)}</h3>
+        <p>${escapeHTML(resource.description)}</p>
+        <div class="resource-tags"><span class="resource-tag">${escapeHTML(resource.grade)}</span><span class="resource-tag">${escapeHTML(resource.medium)}</span></div>
+        <div class="resource-card-footer"><span>${escapeHTML(resource.type)}</span><button type="button" data-open-resource="${escapeHTML(resource.id)}">View details →</button></div>
+      </article>`;
+  }
+
+  function attachResourceCardEvents(root = document) {
+    $$('[data-open-resource]', root).forEach(button => {
+      button.addEventListener('click', () => openResource(button.dataset.openResource));
+    });
+    $$('[data-favorite]', root).forEach(button => {
+      button.addEventListener('click', () => toggleFavorite(button.dataset.favorite));
+    });
+  }
+
+  function renderResourceLibrary() {
+    makeCategoryFilters();
+    const filtered = getFilteredResources();
+    elements.resourceGrid.innerHTML = filtered.map(resourceCard).join('');
+    elements.resultsCount.textContent = `Showing ${filtered.length} of ${resources.length} sample resources`;
+    elements.emptyState.classList.toggle('is-hidden', filtered.length !== 0);
+    elements.resourceGrid.classList.toggle('is-hidden', filtered.length === 0);
+    attachResourceCardEvents(elements.resourceGrid);
+    observeReveals();
+  }
+
+  function renderSimplePageResources(category) {
+    const results = resources.filter(resource => resource.category === category);
+    const target = $('#simplePageResources');
+    target.innerHTML = results.length ? results.map(resourceCard).join('') : '<div class="empty-state"><div>✧</div><h3>Collection coming soon</h3><p>Approved GSIE resources can be added to this section.</p></div>';
+    attachResourceCardEvents(target);
+  }
+
+  function renderRecentResources() {
+    const latest = resources.slice(0, 4);
+    elements.recentResources.innerHTML = latest.map(resource => `
+      <div class="recent-item"><span class="recent-resource-icon">${escapeHTML(resource.icon)}</span><div><strong>${escapeHTML(resource.title)}</strong><small>${escapeHTML(resource.category)} · ${escapeHTML(resource.type)}</small></div><button type="button" data-open-resource="${escapeHTML(resource.id)}" aria-label="View ${escapeHTML(resource.title)}">→</button></div>
+    `).join('');
+    attachResourceCardEvents(elements.recentResources);
+  }
+
+  function toggleFavorite(id) {
+    if (!id) return;
+    if (favorites.has(id)) {
+      favorites.delete(id);
+      showToast('Removed from saved resources');
+    } else {
+      favorites.add(id);
+      showToast('Resource saved to your favourites');
+    }
+    if (activePage === 'library') renderResourceLibrary();
+    if (activePage in pageDetails) renderSimplePageResources(pageDetails[activePage].category);
+    renderRecentResources();
+    if (openedResourceId === id) updateModalFavoriteButton();
+  }
+
+  function openResource(id) {
+    const resource = resources.find(item => item.id === id);
+    if (!resource) return;
+    openedResourceId = id;
+    elements.modalIcon.textContent = resource.icon;
+    elements.modalCategory.textContent = resource.category.toUpperCase();
+    elements.modalTitle.textContent = resource.title;
+    elements.modalDescription.textContent = resource.description;
+    elements.modalMeta.innerHTML = [resource.grade, resource.medium, resource.subject, resource.type].map(value => `<span>${escapeHTML(value)}</span>`).join('');
+    elements.modalLinkNote.textContent = resource.url
+      ? 'This resource will open in a new browser tab.'
+      : 'This is a sample resource card. Add the approved file or webpage URL to this item in teacher-dashboard.js to activate the Open Resource button.';
+    elements.modalOpenResource.disabled = !isSafeExternalURL(resource.url);
+    elements.modalOpenResource.style.opacity = resource.url ? '1' : '.55';
+    elements.modalOpenResource.style.cursor = resource.url ? 'pointer' : 'not-allowed';
+    updateModalFavoriteButton();
+    elements.modal.classList.remove('is-hidden');
+    document.body.style.overflow = 'hidden';
+    $('#modalClose').focus();
+  }
+
+  function updateModalFavoriteButton() {
+    const saved = favorites.has(openedResourceId);
+    elements.modalFavorite.textContent = saved ? '♥ Saved' : '♡ Save';
+  }
+
+  function closeModal() {
+    elements.modal.classList.add('is-hidden');
+    document.body.style.overflow = '';
+    openedResourceId = null;
+  }
+
+  $('#modalClose').addEventListener('click', closeModal);
+  elements.modal.addEventListener('click', event => {
+    if (event.target === elements.modal) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeModal();
+      closeSidebar();
+    }
+  });
+  elements.modalFavorite.addEventListener('click', () => {
+    if (openedResourceId) toggleFavorite(openedResourceId);
+  });
+  elements.modalOpenResource.addEventListener('click', () => {
+    const resource = resources.find(item => item.id === openedResourceId);
+    if (!resource || !isSafeExternalURL(resource.url)) return;
+    window.open(resource.url, '_blank', 'noopener,noreferrer');
+  });
+
+  function isSafeExternalURL(value) {
+    if (!value || typeof value !== 'string') return false;
+    try {
+      const url = new URL(value, window.location.href);
+      return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+      return false;
+    }
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  elements.resourceSearch.addEventListener('input', renderResourceLibrary);
+  elements.mediumFilter.addEventListener('change', renderResourceLibrary);
+  elements.gradeFilter.addEventListener('change', renderResourceLibrary);
+  $('#clearFilters').addEventListener('click', () => {
+    elements.resourceSearch.value = '';
+    elements.mediumFilter.value = 'all';
+    elements.gradeFilter.value = 'all';
+    activeCategory = 'All resources';
+    renderResourceLibrary();
+  });
+
+  // Keyboard shortcut: Ctrl/Command + K focuses the resource search field.
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      if (elements.dashboardView.classList.contains('is-hidden')) return;
+      event.preventDefault();
+      showPage('library');
+      elements.resourceSearch.focus();
+    }
+  });
+
+  function openSidebar() {
+    elements.sidebar.classList.add('open');
+    elements.sidebarScrim.classList.add('show');
+  }
+  function closeSidebar() {
+    elements.sidebar.classList.remove('open');
+    elements.sidebarScrim.classList.remove('show');
+  }
+  $('#menuToggle').addEventListener('click', openSidebar);
+  $('#sidebarClose').addEventListener('click', closeSidebar);
+  elements.sidebarScrim.addEventListener('click', closeSidebar);
+
+  $('#supportButton').addEventListener('click', () => {
+    showToast('Add your official GSIE support email or contact link here.');
+  });
+  $('#notificationButton').addEventListener('click', () => showPage('announcements'));
+
+  function updateDate() {
+    const dateNode = $('#currentDate');
+    if (dateNode) {
+      dateNode.textContent = new Intl.DateTimeFormat('en', {
+        weekday: 'short', month: 'short', day: 'numeric'
+      }).format(new Date());
+    }
+    $$('.year-now').forEach(node => node.textContent = new Date().getFullYear());
+  }
+
+  let revealObserver;
+  function observeReveals() {
+    const revealNodes = $$('.reveal:not(.visible)');
+    if (!('IntersectionObserver' in window)) {
+      revealNodes.forEach(node => node.classList.add('visible'));
+      return;
+    }
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    revealNodes.forEach(node => revealObserver.observe(node));
+  }
+
+  // Initial page preparation.
+  updateDate();
+  renderRecentResources();
+  makeCategoryFilters();
+  observeReveals();
+})();
+
+  </script>
+</body>
+</html>
