@@ -9,58 +9,60 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    @font-face { font-family: 'FM Samantha'; src: local('FM Samantha'), url('fonts/8%20FM_Samantha%20sinhala%20font%20by%20Aluth.com.TTF') format('truetype'); font-display: swap; }
-    @font-face { font-family: 'FM Emani'; src: local('FM Emani'), url('fonts/FMEmani.ttf') format('truetype'); font-display: swap; }
-    @font-face { font-family: 'FM Malithi'; src: local('FM Malithi'), url('fonts/FMMalithi.ttf') format('truetype'); font-display: swap; }
-
     * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { font-family: 'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif; background: #f0f9ff; color: #0f172a; overflow-x: hidden; }
+    body { font-family: 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Poppins', sans-serif; background: #f0f9ff; color: #0f172a; overflow-x: hidden; }
 
-    .fm-sam { font-family: 'FM Samantha', 'Noto Sans Sinhala', sans-serif; font-weight: normal; }
-    .fm-ema { font-family: 'FM Emani', 'Noto Sans Sinhala', sans-serif; font-weight: normal; }
-    .fm-mal { font-family: 'FM Malithi', 'Noto Sans Sinhala', sans-serif; font-weight: normal; }
-    .ta-kalam { font-family: 'Kalam', 'Noto Sans Tamil', cursive, sans-serif; font-weight: 400; }
+    /* Decorative Sinhala & Tamil Fonts */
+    .si-title { font-family: 'Abhaya Libre', 'Noto Sans Sinhala', serif; font-weight: 800; line-height: 1.3; }
+    .si-body { font-family: 'Noto Sans Sinhala', sans-serif; line-height: 1.65; }
+    .ta-kalam { font-family: 'Kalam', 'Noto Sans Tamil', cursive, sans-serif; font-weight: 400; line-height: 1.55; }
 
-    .top-bar { background: linear-gradient(90deg, #0284c7, #0ea5e9, #6366f1); color: #fff; text-align: center; padding: 8px 15px; font-size: 0.9rem; font-weight: 600; }
+    .top-bar { background: linear-gradient(90deg, #0284c7, #0ea5e9, #6366f1); color: #fff; text-align: center; padding: 9px 15px; font-size: 0.92rem; font-weight: 600; }
     .navbar { background: rgba(255, 255, 255, 0.96); padding: 12px 24px; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #bae6fd; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08); }
     .nav-wrap { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 2px solid #38bdf8; }
-    .brand-name { font-size: 1.35rem; color: #0c4a6e; line-height: 1.2; }
-    .brand-sub { font-size: 0.72rem; font-weight: 700; color: #0284c7; letter-spacing: 0.8px; }
-    .nav-links { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; color: #0c4a6e; font-weight: 600; font-size: 0.92rem; padding: 6px 12px; border-radius: 8px; transition: 0.25s; }
+    .brand-name { font-size: 1.45rem; color: #0c4a6e; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; font-weight: 700; color: #0284c7; letter-spacing: 0.8px; font-family: 'Poppins', sans-serif; }
+    .nav-links { display: flex; gap: 16px; list-style: none; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: #0c4a6e; font-weight: 600; font-size: 0.94rem; padding: 6px 12px; border-radius: 8px; transition: 0.25s; }
     .nav-links a:hover { background: #e0f2fe; color: #0284c7; }
     .lang-btns { display: flex; gap: 5px; background: #e0f2fe; padding: 4px; border-radius: 50px; }
-    .lang-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 0.82rem; color: #0369a1; cursor: pointer; transition: 0.25s; }
+    .lang-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 0.84rem; color: #0369a1; cursor: pointer; transition: 0.25s; }
     .lang-btn.active { background: #0284c7; color: #fff; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3); }
+
+    /* Trilingual Gateway Hero */
     .gov-gateway {
       position: relative;
-      background: radial-gradient(circle at top center, #ffffff 0%, #bae6fd 45%, #7dd3fc 100%);
+      background: radial-gradient(circle at top center, #ffffff 0%, #bae6fd 48%, #7dd3fc 100%);
       padding: 50px 20px 65px;
       text-align: center;
       border-bottom: 3px solid #38bdf8;
     }
-    .gateway-emblem-row { display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
-    .gateway-logo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 8px 25px rgba(2, 132, 199, 0.25); animation: floatLogo 4s ease-in-out infinite; }
+    .gateway-emblem-row { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 22px; flex-wrap: wrap; }
+    .gateway-logo { width: 95px; height: 95px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 8px 25px rgba(2, 132, 199, 0.25); animation: floatLogo 4s ease-in-out infinite; }
     @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    .gateway-titles h1 { font-size: 2.1rem; color: #082f49; margin-bottom: 4px; }
+    .gateway-titles h1 { font-size: 2.35rem; color: #082f49; margin-bottom: 4px; }
     .gateway-titles h2 { font-size: 1.45rem; color: #0c4a6e; margin-bottom: 4px; }
-    .gateway-titles h3 { font-size: 1.35rem; font-weight: 800; color: #0369a1; }
+    .gateway-titles h3 { font-size: 1.3rem; font-weight: 800; color: #0369a1; font-family: 'Poppins', sans-serif; }
 
     .tri-columns { max-width: 1120px; margin: 30px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-    .tri-card { background: rgba(255, 255, 255, 0.85); border: 1.5px solid #ffffff; border-radius: 18px; padding: 24px 20px; box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1); transition: 0.3s; }
+    .tri-card { background: rgba(255, 255, 255, 0.88); border: 1.5px solid #ffffff; border-radius: 18px; padding: 24px 20px; box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1); transition: 0.3s; }
     .tri-card:hover { transform: translateY(-6px); background: #ffffff; }
     .tri-divider { width: 70px; height: 4px; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 10px; margin: 0 auto 14px; }
-    .tri-card p { font-size: 1.02rem; color: #0f172a; line-height: 1.65; }
+    .tri-card p { font-size: 1rem; color: #0f172a; }
 
-    .nie-showcase { background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 55%, #0284c7 100%); color: #ffffff; padding: 55px 20px 45px; position: relative; overflow: hidden; }
-    .nie-inner { max-width: 1150px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
-    .nie-inner h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
-    .nie-inner p { max-width: 760px; margin: 0 auto 30px; color: #e0f2fe; font-size: 1.05rem; }
+    /* NIE Showcase with Student Graphics */
+    .nie-showcase { background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 55%, #0284c7 100%); color: #ffffff; padding: 55px 20px 50px; position: relative; overflow: hidden; }
+    .nie-grid { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 20px; text-align: center; }
+    .nie-graphic { background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.25); border-radius: 24px; padding: 20px; backdrop-filter: blur(6px); }
+    .nie-graphic-icon { font-size: 4.5rem; display: block; margin-bottom: 8px; }
+    .nie-graphic-label { font-size: 0.88rem; font-weight: 700; color: #bae6fd; }
+    .nie-center h2 { font-size: 2.1rem; font-weight: 800; margin-bottom: 12px; font-family: 'Poppins', sans-serif; }
+    .nie-center p { color: #e0f2fe; font-size: 1.02rem; margin-bottom: 24px; }
 
-    .quick-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; max-width: 1120px; margin: 0 auto; }
-    .q-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 14px; border-radius: 14px; color: #ffffff; text-decoration: none; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: 0.25s; }
+    .quick-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; max-width: 1120px; margin: 28px auto 0; }
+    .q-box { display: flex; flex-direction: column; align-items: center; padding: 16px 12px; border-radius: 14px; color: #ffffff; text-decoration: none; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: 0.25s; }
     .q-box:hover { transform: translateY(-6px); }
     .q-box span { font-size: 1.7rem; margin-bottom: 6px; }
     .qb-1 { background: linear-gradient(135deg, #e11d48, #be123c); }
@@ -69,24 +71,25 @@
     .qb-4 { background: linear-gradient(135deg, #059669, #047857); }
     .qb-5 { background: linear-gradient(135deg, #d97706, #b45309); }
 
+    /* Modules Section */
     .cambridge-section { position: relative; background: #ffffff; padding: 65px 20px 75px; overflow: hidden; }
     .cam-wave-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 110px; background: linear-gradient(90deg, #99f6e4, #bae6fd); clip-path: ellipse(75% 80% at 50% 100%); z-index: 0; }
     .container { max-width: 1150px; margin: 0 auto; position: relative; z-index: 2; }
-    .sec-title-wrap { text-align: center; margin-bottom: 36px; }
-    .sec-title-wrap h2 { font-size: 2rem; color: #0c4a6e; margin-bottom: 8px; }
+    .sec-title-wrap { text-align: center; margin-bottom: 32px; }
+    .sec-title-wrap h2 { font-size: 2.2rem; color: #0c4a6e; margin-bottom: 8px; }
     .sec-title-wrap p { color: #475569; max-width: 650px; margin: 0 auto; }
 
     .toolbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #f0f9ff; padding: 14px; border-radius: 14px; border: 1.5px solid #bae6fd; margin-bottom: 26px; }
-    .search-box { flex: 1; min-width: 240px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #7dd3fc; font-size: 0.95rem; outline: none; }
+    .search-box { flex: 1; min-width: 240px; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #7dd3fc; font-size: 0.95rem; font-family: inherit; outline: none; }
     .filter-group { display: flex; gap: 8px; }
-    .f-btn { padding: 9px 16px; border-radius: 10px; border: 1.5px solid #38bdf8; background: #fff; color: #0369a1; font-weight: 700; cursor: pointer; }
+    .f-btn { padding: 9px 16px; border-radius: 10px; border: 1.5px solid #38bdf8; background: #fff; color: #0369a1; font-weight: 700; font-family: inherit; cursor: pointer; }
     .f-btn.active { background: #0284c7; color: #fff; }
 
     .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
     .mod-card { background: #ffffff; border-radius: 18px; padding: 20px; border: 1.5px solid #bae6fd; box-shadow: 0 8px 22px rgba(2, 132, 199, 0.07); transition: 0.3s; }
     .mod-card:hover { transform: translateY(-6px); border-color: #0284c7; }
     .mod-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px dashed #bae6fd; }
-    .mod-icon { width: 42px; height: 42px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .mod-icon { width: 42px; height: 42px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
     .mod-title { font-size: 1.15rem; color: #0c4a6e; font-weight: 700; }
     .t-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; border: 1px solid #e2e8f0; gap: 8px; }
     .btn-dl { background: #10b981; color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 7px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
@@ -94,12 +97,12 @@
     .tag-soon { background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; }
 
     .footer { background: #082f49; color: #e0f2fe; text-align: center; padding: 42px 20px 24px; }
-    .footer h3 { font-size: 1.5rem; margin-bottom: 6px; }
-    .footer p { font-size: 0.9rem; opacity: 0.85; }
+    .footer h3 { font-size: 1.65rem; margin-bottom: 6px; }
+    .footer p { font-size: 0.92rem; opacity: 0.88; }
 
+    @media (max-width: 820px) { .nie-grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
-      .gateway-titles h1 { font-size: 1.65rem; }
-      .nie-inner h2 { font-size: 1.7rem; }
+      .gateway-titles h1 { font-size: 1.75rem; }
       .t-row { flex-direction: column; align-items: flex-start; }
       .btn-dl { width: 100%; text-align: center; }
     }
@@ -114,7 +117,7 @@
       <a href="#home" class="brand">
         <img src="logo.png" alt="GSIE Logo" onerror="this.onerror=null;this.src='https://placehold.co';">
         <div>
-          <div class="brand-name fm-sam" id="navBrand">ජී එස් අධ්‍යාපන ආයතනය</div>
+          <div class="brand-name si-title" id="navBrand">ජී එස් අධ්‍යාපන ආයතනය</div>
           <div class="brand-sub">GS INSTITUTE OF EDUCATION</div>
         </div>
       </a>
@@ -135,7 +138,7 @@
     <div class="gateway-emblem-row">
       <img src="logo.png" alt="GSIE Official Logo" class="gateway-logo" onerror="this.onerror=null;this.src='https://placehold.co';">
       <div class="gateway-titles">
-        <h1 class="fm-sam" id="gwSiTitle">ජී එස් අධ්‍යාපන ආයතනයේ නිල බිහිදොර</h1>
+        <h1 class="si-title">ජී එස් අධ්‍යාපන ආයතනයේ නිල බිහිදොර</h1>
         <h2 class="ta-kalam">ஜி.எஸ் கல்வி நிறுவனத்தின் உத்தியோகபூர்வ இணைய நுழைவாயில்</h2>
         <h3>GS Institute of Education Official Web Portal</h3>
       </div>
@@ -144,7 +147,7 @@
     <div class="tri-columns">
       <div class="tri-card">
         <div class="tri-divider"></div>
-        <p class="fm-mal" id="gwSiBody">ජී එස් අධ්‍යාපන ආයතනයේ නිල අන්තර්ජාල බිහිදොර වෙත ඔබ සාදරයෙන් පිළිගනිමු. ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය ලෙස 6 ශ්‍රේණියේ සිට උසස් පෙළ දක්වා නව විෂය මොඩියුල එකම කවුළුවකින් නොමිලේ ලබා ගැනීමට පහසුකම් සැලසීම අපගේ අරමුණයි.</p>
+        <p class="si-body">ජී එස් අධ්‍යාපන ආයතනයේ නිල අන්තර්ජාල බිහිදොර වෙත ඔබ සාදරයෙන් පිළිගනිමු. ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය ලෙස 6 ශ්‍රේණියේ සිට උසස් පෙළ දක්වා නව විෂය මොඩියුල එකම කවුළුවකින් නොමිලේ ලබා ගැනීමට පහසුකම් සැලසීම අපගේ අරමුණයි.</p>
       </div>
       <div class="tri-card">
         <div class="tri-divider"></div>
@@ -158,17 +161,27 @@
   </section>
 
   <section class="nie-showcase">
-    <div class="nie-inner">
-      <h2>TAKE THE FIRST STEP TO KNOWLEDGE WITH US</h2>
-      <p>ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය | Empowering Sri Lankan students with 2027 curriculum modules in Sinhala, Tamil, and English.</p>
-
-      <div class="quick-boxes">
-        <a href="#modules" class="q-box qb-1"><span>📘</span><div>2027 මොඩියුල</div></a>
-        <a href="#modules" class="q-box qb-2"><span>📐</span><div>6 ශ්‍රේණිය (Grade 6)</div></a>
-        <a href="#modules" class="q-box qb-3"><span>📝</span><div>පසුගිය ප්‍රශ්න පත්‍ර</div></a>
-        <a href="#modules" class="q-box qb-4"><span>🌐</span><div>ත්‍රෛභාෂා සම්පත්</div></a>
-        <a href="#about" class="q-box qb-5"><span>🏫</span><div>GSIE තොරතුරු</div></a>
+    <div class="nie-grid">
+      <div class="nie-graphic">
+        <span class="nie-graphic-icon">🎓</span>
+        <div class="nie-graphic-label">Digital Learning<br>ඩිජිටල් අධ්‍යාපනය</div>
       </div>
+      <div class="nie-center">
+        <h2>TAKE THE FIRST STEP TO KNOWLEDGE WITH US</h2>
+        <p>ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය | Empowering Sri Lankan students with 2027 curriculum modules in Sinhala, Tamil, and English.</p>
+      </div>
+      <div class="nie-graphic">
+        <span class="nie-graphic-icon">📚</span>
+        <div class="nie-graphic-label">2027 Syllabus<br>නව විෂය නිර්දේශය</div>
+      </div>
+    </div>
+
+    <div class="quick-boxes">
+      <a href="#modules" class="q-box qb-1"><span>📘</span><div>2027 මොඩියුල</div></a>
+      <a href="#modules" class="q-box qb-2"><span>📐</span><div>6 ශ්‍රේණිය (Grade 6)</div></a>
+      <a href="#modules" class="q-box qb-3"><span>📝</span><div>පසුගිය ප්‍රශ්න පත්‍ර</div></a>
+      <a href="#modules" class="q-box qb-4"><span>🌐</span><div>ත්‍රෛභාෂා සම්පත්</div></a>
+      <a href="#about" class="q-box qb-5"><span>🏫</span><div>GSIE තොරතුරු</div></a>
     </div>
   </section>
 
@@ -176,8 +189,8 @@
     <div class="cam-wave-bottom"></div>
     <div class="container">
       <div class="sec-title-wrap">
-        <h2 class="fm-sam" id="modHeading">6 ශ්‍රේණිය – 2027 නව ඉගෙනුම් මොඩියුල</h2>
-        <p class="fm-mal" id="modSub">පහත එක් එක් විෂයට අදාළ වාර මොඩියුල තෝරා සෘජුවම PDF ලෙස බාගත කරගන්න.</p>
+        <h2 class="si-title" id="modHeading">6 ශ්‍රේණිය – 2027 නව ඉගෙනුම් මොඩියුල</h2>
+        <p class="si-body" id="modSub">පහත එක් එක් විෂයට අදාළ වාර මොඩියුල තෝරා සෘජුවම PDF ලෙස බාගත කරගන්න.</p>
       </div>
 
       <div class="toolbar">
@@ -193,21 +206,13 @@
   </section>
 
   <footer id="about" class="footer">
-    <h3 class="fm-sam" id="ftTitle">ජී එස් අධ්‍යාපන ආයතනය</h3>
+    <h3 class="si-title">ජී එස් අධ්‍යාපන ආයතනය</h3>
     <p>ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය | The Best Education Resource Bank in Sri Lanka</p>
     <p style="margin-top: 12px; font-size: 0.82rem; opacity: 0.7;">© 2027 GS Institute of Education (GSIE). All Rights Reserved.</p>
   </footer>
   <script>
     let lang = 'si';
     let filterMode = 'all';
-
-    function toFM(str) {
-      let t = str.replace(/ං/g,"x").replace(/ඃ/g,"#").replace(/ඍ/g,"R").replace(/අ/g,"w").replace(/ආ/g,"wd").replace(/ඇ/g,"we").replace(/ඈ/g,"wE").replace(/ඉ/g,"b").replace(/ඊ/g,"B").replace(/උ/g,"W").replace(/ඌ/g,"W!").replace(/එ/g,"t").replace(/ඒ/g,"ta").replace(/ඓ/g,"ft").replace(/ඔ/g,"T").replace(/ඕ/g,"´").replace(/ඖ/g,"T!");
-      const c = {"ක":"l","ඛ":"L","ග":".","ඝ":">","ඞ":"Ù","ඟ":"Õ","ච":"p","ඡ":"P","ජ":"c","ඣ":"Ps","ඤ":"Z","ඥ":"G","ඦ":"Ë","ට":"g","ඨ":"G","ඩ":"v","ඪ":"V","ණ":"K","ඬ":"~","ත":";","ථ":":","ද":"o","ධ":"O","න":"k","ඳ":"÷","ප":"m","ඵ":"M","බ":"n","භ":"N","ම":"u","ඹ":"U","ය":"h","ර":"r","ල":",","ව":"j","ශ":"Y","ෂ":"I","ස":"i","හ":"y","ළ":"<","ෆ":"*"};
-      t = t.replace(/([ක-ෆ])්ර/g,"$1%").replace(/([ක-ෆ])්ය/g,"$1H").replace(/([ක-ෆ])ෙ/g,"f$1").replace(/([ක-ෆ])ේ/g,"f$1a").replace(/([ක-ෆ])ෛ/g,"ff$1").replace(/([ක-ෆ])ො/g,"f$1d").replace(/([ක-ෆ])ෝ/g,"f$1da").replace(/([ක-ෆ])ෞ/g,"f$1!").replace(/([ක-ෆ])ා/g,"$1d").replace(/([ක-ෆ])ැ/g,"$1e").replace(/([ක-ෆ])ෑ/g,"$1E").replace(/([ක-ෆ])ි/g,"$1s").replace(/([ක-ෆ])ී/g,"$1S").replace(/([ක-ෆ])ු/g,"$1q").replace(/([ක-ෆ])ූ/g,"$1Q").replace(/([ක-ෆ])ෘ/g,"$1D").replace(/([ක-ෆ])ෲ/g,"$1DD").replace(/([ක-ෆ])්/g,"$1a");
-      let res = ""; for (let i = 0; i < t.length; i++) res += c[t[i]] || t[i];
-      return res;
-    }
 
     const subjects = [
       { icon: "📖", name: { si: "01. සිංහල භාෂාව හා සාහිත්‍යය", ta: "01. சிங்கள மொழியும் இலக்கியமும்", en: "01. Sinhala Language & Literature" }, t1: "https://nie.ac.lk" },
@@ -248,8 +253,6 @@
       }
     };
 
-    function fmt(s) { return lang === 'si' ? toFM(s) : s; }
-
     function setMode(m) {
       filterMode = m;
       document.getElementById('fAll').classList.toggle('active', m === 'all');
@@ -271,19 +274,19 @@
         <div class="mod-card">
           <div class="mod-head">
             <div class="mod-icon">${s.icon}</div>
-            <div class="mod-title ${lang==='si'?'fm-ema':(lang==='ta'?'ta-kalam':'')}">${fmt(s.name[lang])}</div>
+            <div class="mod-title ${lang==='ta'?'ta-kalam':''}">${s.name[lang]}</div>
           </div>
           <div class="t-row">
-            <span class="${lang==='si'?'fm-mal':''}">${fmt(u.t1)}</span>
-            ${s.t1 ? `<a href="${s.t1}" target="_blank" class="btn-dl ${lang==='si'?'fm-mal':''}">${fmt(u.dl)}</a>` : `<span class="tag-soon ${lang==='si'?'fm-mal':''}">${fmt(u.soon)}</span>`}
+            <span>${u.t1}</span>
+            ${s.t1 ? `<a href="${s.t1}" target="_blank" class="btn-dl">${u.dl}</a>` : `<span class="tag-soon">${u.soon}</span>`}
           </div>
           <div class="t-row">
-            <span class="${lang==='si'?'fm-mal':''}">${fmt(u.t2)}</span>
-            <span class="tag-soon ${lang==='si'?'fm-mal':''}">${fmt(u.soon)}</span>
+            <span>${u.t2}</span>
+            <span class="tag-soon">${u.soon}</span>
           </div>
           <div class="t-row">
-            <span class="${lang==='si'?'fm-mal':''}">${fmt(u.t3)}</span>
-            <span class="tag-soon ${lang==='si'?'fm-mal':''}">${fmt(u.soon)}</span>
+            <span>${u.t3}</span>
+            <span class="tag-soon">${u.soon}</span>
           </div>
         </div>
       `).join('');
@@ -295,23 +298,18 @@
       document.getElementById('btn-' + l).classList.add('active');
       const u = uiText[l];
       document.getElementById('topBarText').innerText = u.top;
-      document.getElementById('navBrand').innerText = l === 'si' ? toFM(u.brand) : u.brand;
+      document.getElementById('navBrand').innerText = u.brand;
       document.getElementById('nHome').innerText = u.home;
       document.getElementById('nMod').innerText = u.mod;
       document.getElementById('nAbout').innerText = u.about;
-      document.getElementById('modHeading').innerText = l === 'si' ? toFM(u.mHead) : u.mHead;
-      document.getElementById('modSub').innerText = l === 'si' ? toFM(u.mSub) : u.mSub;
+      document.getElementById('modHeading').innerText = u.mHead;
+      document.getElementById('modSub').innerText = u.mSub;
       document.getElementById('fAll').innerText = u.fAll;
       document.getElementById('fAvail').innerText = u.fAvail;
       renderModules();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('gwSiTitle').innerText = toFM("ජී එස් අධ්‍යාපන ආයතනයේ නිල බිහිදොර");
-      document.getElementById('gwSiBody').innerText = toFM("ජී එස් අධ්‍යාපන ආයතනයේ නිල අන්තර්ජාල බිහිදොර වෙත ඔබ සාදරයෙන් පිළිගනිමු. ශ්‍රී ලංකාවේ අංක 1කේ අධ්‍යාපනික සම්පත් මධ්‍යස්ථානය ලෙස 6 ශ්‍රේණියේ සිට උසස් පෙළ දක්වා නව විෂය මොඩියුල එකම කවුළුවකින් නොමිලේ ලබා ගැනීමට පහසුකම් සැලසීම අපගේ අරමුණයි.");
-      document.getElementById('ftTitle').innerText = toFM("ජී එස් අධ්‍යාපන ආයතනය");
-      changeLang('si');
-    });
+    document.addEventListener('DOMContentLoaded', () => changeLang('si'));
   </script>
 </body>
 </html>
